@@ -6,7 +6,7 @@
  */
 'use strict';
 
-const VERSION = 'root-guia-v2';
+const VERSION = 'root-guia-v3';
 const CACHE = VERSION;
 const OFFLINE_URL = './index.html';
 

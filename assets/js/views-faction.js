@@ -7,6 +7,13 @@
   window.ROOT_VIEWS = window.ROOT_VIEWS || {};
 
   var RISK = { alto: 'Risco alto', medio: 'Risco médio', baixo: 'Risco baixo' };
+  var PROFILE_LABELS = [
+    'Complexidade das regras',
+    'Agressividade',
+    'Cartas na mão',
+    'Criação de itens',
+    'Curva de aprendizado'
+  ];
 
   function byId(id) {
     var list = window.ROOT_FACTIONS;
@@ -31,26 +38,73 @@
       '</header>';
   }
 
+  function profileHTML(profile) {
+    if (!profile || !profile.length) return '';
+    var rows = '';
+    for (var i = 0; i < profile.length && i < PROFILE_LABELS.length; i++) {
+      var val = Math.max(1, Math.min(5, parseInt(profile[i], 10) || 1));
+      var dots = '';
+      for (var d = 1; d <= 5; d++) dots += '<i' + (d <= val ? ' class="on"' : '') + '></i>';
+      rows += '<li class="prof-row">' +
+        '<span class="prof-label">' + esc(PROFILE_LABELS[i]) + '</span>' +
+        '<span class="prof-dots" role="img" aria-label="' + val + ' de 5">' + dots + '</span>' +
+      '</li>';
+    }
+    return '' +
+      '<div class="panel profile-panel reveal">' +
+        '<h3>' + icon('compass') + ' Perfil tático</h3>' +
+        '<ul class="profile-list">' + rows + '</ul>' +
+        '<p class="profile-note">Escala de 1 a 5, do menor para o maior.</p>' +
+      '</div>';
+  }
+
+  function setupHTML(setup) {
+    if (!setup) return '';
+    var steps = '';
+    for (var i = 0; i < setup.steps.length; i++) {
+      var st = setup.steps[i];
+      steps += '' +
+        '<article class="setup-step reveal" style="--delay:' + ((i % 2) * 70) + 'ms">' +
+          '<span class="setup-num" aria-hidden="true">' + (i + 1) + '</span>' +
+          '<div><h3>' + esc(st.title) + '</h3><p>' + esc(st.text) + '</p></div>' +
+        '</article>';
+    }
+    return '' +
+      '<section class="sec sec-alt" id="setup" aria-labelledby="t-setup">' +
+        '<div class="container">' +
+          secHead('02', 'Preparação (setup)', setup.intro, 'setup') +
+          '<div class="setup-grid">' + steps + '</div>' +
+          (setup.advanced ? '<p class="setup-advanced reveal">' + icon('info') + ' <span>' + esc(setup.advanced) + '</span></p>' : '') +
+        '</div>' +
+      '</section>';
+  }
+
   function sections(f) {
     var out = [];
 
-    // 01 — Resumo + ficha rápida + placar
+    // 01 — Resumo + ficha rápida + perfil + placar
     var paras = '', quick = '';
     for (var i = 0; i < f.summary.length; i++) paras += '<p>' + esc(f.summary[i]) + '</p>';
     for (var q = 0; q < f.quick.length; q++) {
       quick += '<li><span class="quick-icon">' + icon(f.quick[q].icon) + '</span><div><span class="quick-label">' + esc(f.quick[q].label) + '</span><span class="quick-value">' + esc(f.quick[q].value) + '</span></div></li>';
     }
+    var mantra = f.mantra ? '' +
+      '<blockquote class="mantra reveal">' +
+        '<span class="mantra-icon" aria-hidden="true">' + icon('feather') + '</span>' +
+        '<div><span class="mantra-label">Mantra</span><p>' + esc(f.mantra) + '</p></div>' +
+      '</blockquote>' : '';
     out.push('' +
       '<section class="sec" id="resumo" aria-labelledby="t-resumo">' +
         '<div class="container">' +
           secHead('01', 'Resumo', 'O plano da facção em poucas palavras — e a ficha para bater o olho.', 'resumo') +
           '<div class="resumo-grid">' +
-            '<div class="prose reveal">' + paras + '</div>' +
-            '<aside class="resumo-side" aria-label="Ficha rápida e placar">' +
+            '<div class="resumo-copy">' + mantra + '<div class="prose reveal">' + paras + '</div></div>' +
+            '<aside class="resumo-side" aria-label="Ficha rápida, perfil tático e placar">' +
               '<div class="panel quick-panel reveal">' +
                 '<h3>' + icon('layers') + ' Ficha rápida</h3>' +
                 '<ul class="quick-list">' + quick + '</ul>' +
               '</div>' +
+              profileHTML(f.profile) +
               '<div class="panel score-panel reveal" id="score-panel">' +
                 '<div class="score-head">' +
                   '<h3>' + icon('flag') + ' Placar de PV</h3>' +
@@ -69,7 +123,10 @@
         '</div>' +
       '</section>');
 
-    // 02 — Como costuma ganhar
+    // 02 — Preparação (setup)
+    out.push(setupHTML(f.setup));
+
+    // 03 — Como costuma ganhar
     var phases = '', signals = '';
     for (var p = 0; p < f.win.phases.length; p++) {
       var ph = f.win.phases[p];
@@ -84,9 +141,9 @@
       signals += '<li>' + icon('circle-check') + '<span>' + esc(f.win.signals[s]) + '</span></li>';
     }
     out.push('' +
-      '<section class="sec sec-alt" id="vencer" aria-labelledby="t-vencer">' +
+      '<section class="sec" id="vencer" aria-labelledby="t-vencer">' +
         '<div class="container">' +
-          secHead('02', 'Como costuma ganhar', f.win.intro, 'vencer') +
+          secHead('03', 'Como costuma ganhar', f.win.intro, 'vencer') +
           '<div class="phase-grid">' + phases + '</div>' +
           '<div class="panel signals-panel reveal">' +
             '<h3>' + icon('sparkles') + ' Sinais de que você está no caminho</h3>' +
@@ -95,7 +152,7 @@
         '</div>' +
       '</section>');
 
-    // 03 — Mapa
+    // 04 — Mapa
     var points = '';
     for (var m = 0; m < f.map.points.length; m++) {
       var pt = f.map.points[m];
@@ -106,14 +163,14 @@
         '</article>';
     }
     out.push('' +
-      '<section class="sec" id="mapa" aria-labelledby="t-mapa">' +
+      '<section class="sec sec-alt" id="mapa" aria-labelledby="t-mapa">' +
         '<div class="container">' +
-          secHead('03', 'Mapa: onde brigar', f.map.intro, 'mapa') +
+          secHead('04', 'Mapa: onde brigar', f.map.intro, 'mapa') +
           '<div class="map-grid">' + points + '</div>' +
         '</div>' +
       '</section>');
 
-    // 04 — Lembretes de ouro
+    // 05 — Lembretes de ouro
     var tips = '';
     for (var t = 0; t < f.tips.length; t++) {
       tips += '<li><button class="tip-item" type="button" role="checkbox" aria-checked="false" data-action="tip-toggle" data-tip="' + t + '">' +
@@ -122,9 +179,9 @@
       '</button></li>';
     }
     out.push('' +
-      '<section class="sec sec-alt" id="lembretes" aria-labelledby="t-lembretes">' +
+      '<section class="sec" id="lembretes" aria-labelledby="t-lembretes">' +
         '<div class="container">' +
-          secHead('04', 'Lembretes de ouro', 'Marque o que você já internalizou. O progresso fica salvo neste aparelho.', 'lembretes') +
+          secHead('05', 'Lembretes de ouro', 'Marque o que você já internalizou. O progresso fica salvo neste aparelho.', 'lembretes') +
           '<div class="panel tips-panel reveal">' +
             '<div class="tips-top">' +
               '<div><h3>' + icon('list-checks') + ' Checklist da partida</h3>' +
@@ -138,7 +195,7 @@
         '</div>' +
       '</section>');
 
-    // 05 — Seu turno
+    // 06 — Seu turno
     var turns = '';
     for (var tu = 0; tu < f.turn.length; tu++) {
       var tn = f.turn[tu], items = '';
@@ -150,14 +207,14 @@
         '</article>';
     }
     out.push('' +
-      '<section class="sec" id="turno" aria-labelledby="t-turno">' +
+      '<section class="sec sec-alt" id="turno" aria-labelledby="t-turno">' +
         '<div class="container">' +
-          secHead('05', 'Seu turno, fase por fase', 'O que acontece em cada momento do seu turno, na ordem em que acontece.', 'turno') +
+          secHead('06', 'Seu turno, fase por fase', 'O que acontece em cada momento do seu turno, na ordem em que acontece.', 'turno') +
           '<div class="turn-grid">' + turns + '</div>' +
         '</div>' +
       '</section>');
 
-    // 06 — Erros comuns
+    // 07 — Erros comuns
     var mistakes = '';
     for (var e = 0; e < f.mistakes.length; e++) {
       mistakes += '' +
@@ -167,14 +224,14 @@
         '</article>';
     }
     out.push('' +
-      '<section class="sec sec-alt" id="erros" aria-labelledby="t-erros">' +
+      '<section class="sec" id="erros" aria-labelledby="t-erros">' +
         '<div class="container">' +
-          secHead('06', 'Erros comuns', 'As armadilhas em que quem joga de ' + esc(f.name) + ' mais costuma cair.', 'erros') +
+          secHead('07', 'Erros comuns', 'As armadilhas em que quem joga de ' + esc(f.name) + ' mais costuma cair.', 'erros') +
           '<div class="mistake-grid">' + mistakes + '</div>' +
         '</div>' +
       '</section>');
 
-    // 07 — Contra o resto da mesa
+    // 08 — Contra o resto da mesa
     var mus = '';
     for (var k = 0; k < f.matchups.length; k++) {
       var mu = f.matchups[k];
@@ -195,14 +252,14 @@
         '</article>';
     }
     out.push('' +
-      '<section class="sec" id="mesa" aria-labelledby="t-mesa">' +
+      '<section class="sec sec-alt" id="mesa" aria-labelledby="t-mesa">' +
         '<div class="container">' +
-          secHead('07', 'Contra o resto da mesa', 'O que observar e como reagir diante de cada oponente.', 'mesa') +
+          secHead('08', 'Contra o resto da mesa', 'O que observar e como reagir diante de cada oponente.', 'mesa') +
           '<div class="mu-grid">' + mus + '</div>' +
         '</div>' +
       '</section>');
 
-    // Extra opcional (ministros / personagens)
+    // 09 — Extra opcional (ministros / personagens)
     if (f.extras) {
       var exItems = '';
       for (var x = 0; x < f.extras.items.length; x++) {
@@ -214,9 +271,9 @@
           '</article>';
       }
       out.push('' +
-        '<section class="sec sec-alt" id="extras" aria-labelledby="t-extras">' +
+        '<section class="sec" id="extras" aria-labelledby="t-extras">' +
           '<div class="container">' +
-            secHead('08', f.extras.title, f.extras.intro, 'extras') +
+            secHead('09', f.extras.title, f.extras.intro, 'extras') +
             '<div class="extra-grid">' + exItems + '</div>' +
             (f.extras.note ? '<p class="extra-note reveal">' + icon('info') + ' ' + esc(f.extras.note) + '</p>' : '') +
           '</div>' +
@@ -251,6 +308,7 @@
   window.ROOT_VIEWS.faction = function (f) {
     var navItems = [
       ['resumo', 'Resumo', 'book-open'],
+      ['setup', 'Setup', 'package'],
       ['vencer', 'Como vencer', 'target'],
       ['mapa', 'Mapa', 'map'],
       ['lembretes', 'Lembretes', 'list-checks'],
@@ -287,7 +345,7 @@
                 '<p>' + esc(f.winBrief) + '</p>' +
               '</div>' +
               '<div class="fh-level">' +
-                '<span class="fh-level-label">Complexidade</span>' +
+                '<span class="fh-level-label">Dificuldade de domínio</span>' +
                 complexityDots(f.complexity.level) +
                 '<strong>' + esc(f.complexity.label) + '</strong>' +
                 '<span class="fh-level-note">' + esc(f.complexity.note) + '</span>' +

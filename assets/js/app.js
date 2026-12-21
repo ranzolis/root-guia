@@ -293,11 +293,11 @@
       '<h3>O que tem aqui</h3>' +
       '<ul class="modal-list">' +
         '<li><strong>Sete facções:</strong> caixa base (Marqueses, Dinastia das Rapinas, Aliança da Floresta e Malandro), Expansão Ribeirinha (Companhia Ribeirinha e Lagartos Cultistas) e Submundo (Ducado Subterrâneo). A Conspiração Corvídea está marcada como “em breve”.</li>' +
-        '<li><strong>Para cada uma:</strong> resumo, ficha rápida, como costuma ganhar, mapa, lembretes de ouro, seu turno, erros comuns e o que fazer contra cada oponente.</li>' +
+        '<li><strong>Para cada uma:</strong> resumo com mantra, ficha rápida e perfil tático, preparação (setup), como costuma ganhar, mapa, lembretes de ouro, seu turno, erros comuns e o que fazer contra cada oponente.</li>' +
         '<li><strong>Ferramentas:</strong> placar de PV (0–30) e checklist de lembretes, salvos apenas neste aparelho.</li>' +
       '</ul>' +
       '<h3>Fontes</h3>' +
-      '<p>Regras conferidas em <strong>As Leis de Root</strong>, 8ª versão em português (MeepleBR, 09/12/2022). As dicas de estratégia são um resumo de discussões e guias da comunidade, adaptadas para português.</p>' +
+      '<p>Regras conferidas em <strong>As Leis de Root</strong>, 8ª versão em português (MeepleBR, 09/12/2022). As dicas de estratégia são um resumo de discussões e guias da comunidade, adaptadas para português, e de um PDF de referência em inglês (Root Factions One-Pagers v2.0) cujas dicas pressupõem a Preparação Avançada e o baralho Exilados e Partisans. Os passos de preparação do guia seguem a Preparação Padrão do manual.</p>' +
       '<h3>Créditos</h3>' +
       '<p>Ícones de <strong>Lucide</strong> (ISC), <strong>Game Icons</strong> e <strong>Font Awesome Free</strong> (CC BY 4.0), obtidos via Iconify. Fontes <strong>Fraunces</strong> e <strong>Nunito Sans</strong> (SIL Open Font License), hospedadas localmente.</p>' +
       '<h3>Aviso</h3>' +

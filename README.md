@@ -54,7 +54,8 @@ Depois de visitado uma vez em `localhost` ou HTTPS, o app funciona offline.
 
 ## O que tem em cada guia
 
-- **Resumo** e ficha rápida (complexidade, papel, expansão).
+- **Resumo** com mantra, ficha rápida e **perfil tático** (complexidade das regras, agressividade, cartas na mão, criação de itens e curva de aprendizado, em escala de 1 a 5).
+- **Preparação (setup)** passo a passo, com nota sobre a Preparação Avançada e o baralho Exilados e Partisans.
 - **Placar de PV** interativo (0–30, com +/− e zerar) — salvo no aparelho por facção.
 - **Como costuma ganhar**: 3 fases e sinais de que o plano está andando.
 - **Mapa**: pontos-chave e leitura do tabuleiro.
@@ -109,7 +110,11 @@ Isso descarta o cache antigo e garante que quem já instalou receba a nova vers�
 ## Fontes e créditos
 
 - **Regras:** *As Leis de Root* — 8ª versão em português brasileiro (MeepleBR, 09/12/2022),
-  usada para conferir nomes, termos e resumos.
+  usada para conferir nomes, termos e resumos, inclusive os passos de preparação.
+- **Estratégia:** resumo de discussões e guias da comunidade e de um PDF de referência em inglês
+  (*Root Factions One-Pagers v2.0*), adaptado para português. As dicas desse PDF pressupõem a
+  Preparação Avançada e o baralho Exilados e Partisans; os passos de preparação do app seguem a
+  Preparação Padrão do manual.
 - **Tipografia:** [Fraunces](https://fonts.google.com/specimen/Fraunces) e
   [Nunito Sans](https://fonts.google.com/specimen/Nunito+Sans), servidas localmente
   (licença SIL Open Font License).
