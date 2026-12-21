@@ -1,0 +1,45 @@
+{
+  "id": "./",
+  "name": "Guia de bolso de Root",
+  "short_name": "Guia de Root",
+  "description": "Guia de bolso em português para as facções de Root: resumo, como costuma ganhar, mapa, lembretes de ouro, seu turno e erros comuns. Funciona offline e pode ser instalado.",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#F6EEDB",
+  "theme_color": "#12241D",
+  "categories": ["books", "games", "reference"],
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "./icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "Marqueses (os Gatos)",
+      "short_name": "Marqueses",
+      "description": "Abrir o guia dos Marqueses",
+      "url": "./#/f/marqueses",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Dinastia das Rapinas (as Águias)",
+      "short_name": "Rapinas",
+      "description": "Abrir o guia das Rapinas",
+      "url": "./#/f/rapinas",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Aliança da Floresta (a Rebelião)",
+      "short_name": "Aliança",
+      "description": "Abrir o guia da Aliança da Floresta",
+      "url": "./#/f/alianca",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Guia de Root">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0F241D"/>
+      <stop offset="1" stop-color="#1B3E30"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#E9BE6A" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#E9BE6A" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
+  <circle cx="36" cy="25" r="23" fill="url(#glow)"/>
+  <circle cx="32" cy="27" r="16.5" fill="#E9B760"/>
+  <circle cx="37" cy="23" r="3" fill="#D9A048"/>
+  <circle cx="27.5" cy="31" r="1.9" fill="#D9A048"/>
+  <path d="M0 46 Q 16 40 32 46 T 64 44 V64 H0 Z" fill="#1F4A39"/>
+  <path d="M0 54 Q 18 48 34 54 T 64 52 V64 H0 Z" fill="#0B1E17"/>
+  <path d="M12 55 L15 44 H13 L16 35 Z" fill="#0C2019"/>
+  <path d="M52 56 L56 43 H53.5 L57 32 Z" fill="#0C2019"/>
+  <path d="M32 9 L38.5 22.5 H35 L42 36.5 H37.5 L47.5 52.5 H16.5 L26.5 36.5 H22 L29 22.5 H25.5 Z" fill="#0F241D"/>
+  <rect x="29.4" y="49" width="5.2" height="9.5" rx="1.6" fill="#0F241D"/>
+  <circle cx="11" cy="17" r="1" fill="#F8EBC4"/>
+  <circle cx="52" cy="12" r="1.1" fill="#F8EBC4"/>
+  <circle cx="50" cy="30" r=".9" fill="#F8EBC4" opacity=".8"/>
+  <circle cx="9" cy="29" r=".8" fill="#F8EBC4" opacity=".8"/>
+  <circle cx="43" cy="52" r="1" fill="#F6D786" opacity=".9"/>
+  <circle cx="21" cy="57" r=".9" fill="#F6D786" opacity=".85"/>
+</svg>

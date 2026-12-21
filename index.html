@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Guia de bolso de Root — escolha a sua facção</title>
+  <meta name="description" content="Guia de bolso em português para as facções de Root: resumo, como costuma ganhar, mapa, lembretes de ouro, seu turno e erros comuns. Funciona offline e pode ser instalado.">
+  <meta name="theme-color" content="#12241D">
+  <meta name="color-scheme" content="light">
+  <meta name="application-name" content="Guia de Root">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Guia de Root">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta property="og:title" content="Guia de bolso de Root">
+  <meta property="og:description" content="A floresta está em guerra. Escolha o seu lado: resumo, plano, mapa e lembretes de cada facção.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="./icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+
+  <link rel="preload" href="./assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/nunitosans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./assets/css/styles.css">
+  <link rel="stylesheet" href="./assets/css/faction.css">
+</head>
+<body data-view="home">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#/" aria-label="Guia de Root — página inicial">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" focusable="false">
+            <circle cx="24" cy="24" r="23" fill="#E3B15C"/>
+            <path d="M24 8 L31.5 20.5 L27.5 20.5 L35 32.5 L27.8 32.5 L36.5 43 L11.5 43 L20.2 32.5 L13 32.5 L20.5 20.5 L16.5 20.5 Z" fill="#12241D"/>
+            <rect x="22" y="36" width="4" height="7" rx="1" fill="#12241D"/>
+            <circle cx="34.5" cy="13.5" r="2.4" fill="#FBF4E2"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Guia de Root</strong>
+          <span>guia de bolso das facções</span>
+        </span>
+      </a>
+      <nav class="header-actions" aria-label="Ações do aplicativo">
+        <button class="btn btn-ghost-light btn-sm" type="button" data-action="open-about">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 16v-4M12 8h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span>Sobre</span>
+        </button>
+        <button class="btn btn-gold btn-sm" type="button" data-action="open-install" data-install-trigger>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Instalar</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="offline-bar" id="offline-bar" role="status" hidden>
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20h.01M8.5 16.429a5 5 0 0 1 7 0M5 12.859a10 10 0 0 1 5.17-2.69m8.83 2.69a10 10 0 0 0-2.007-1.523M2 8.82a15 15 0 0 1 4.177-2.643M22 8.82a15 15 0 0 0-11.288-3.764M2 2l20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Você está offline — o guia continua funcionando normalmente.</span>
+  </div>
+
+  <main id="conteudo" tabindex="-1">
+    <noscript>
+      <div class="noscript-card">
+        <h1>Guia de bolso de Root</h1>
+        <p>Este guia precisa de JavaScript para mostrar as facções e salvar seu placar e checklist. Ative o JavaScript no navegador e recarregue a página.</p>
+      </div>
+    </noscript>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" focusable="false">
+            <circle cx="24" cy="24" r="23" fill="#E3B15C"/>
+            <path d="M24 8 L31.5 20.5 L27.5 20.5 L35 32.5 L27.8 32.5 L36.5 43 L11.5 43 L20.2 32.5 L13 32.5 L20.5 20.5 L16.5 20.5 Z" fill="#12241D"/>
+            <rect x="22" y="36" width="4" height="7" rx="1" fill="#12241D"/>
+            <circle cx="34.5" cy="13.5" r="2.4" fill="#FBF4E2"/>
+          </svg>
+        </span>
+        <div>
+          <strong>Guia de bolso de Root</strong>
+          <p>Resumo de apoio para jogar melhor — o manual oficial sempre vem primeiro.</p>
+        </div>
+      </div>
+      <div class="footer-meta">
+        <p>Regras conferidas em <em>As Leis de Root</em>, 8ª versão em português (MeepleBR, 09/12/2022).</p>
+        <p class="footer-disclaimer">Guia independente, feito por fãs, sem afiliação com a Leder Games ou a MeepleBR. Root e os nomes das facções pertencem aos seus respectivos donos.</p>
+        <div class="footer-actions">
+          <button class="link-btn link-light" type="button" data-action="open-about">Sobre e créditos</button>
+          <span aria-hidden="true">·</span>
+          <button class="link-btn link-light" type="button" data-action="open-install">Como instalar</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-backdrop" aria-hidden="true"></div>
+    <div class="modal-card" role="document">
+      <button class="modal-close" type="button" data-action="close-modal" aria-label="Fechar" data-autofocus>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6L6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./assets/js/icons.js"></script>
+  <script src="./assets/js/data.js"></script>
+  <script src="./assets/js/factions/marqueses.js"></script>
+  <script src="./assets/js/factions/rapinas.js"></script>
+  <script src="./assets/js/factions/alianca.js"></script>
+  <script src="./assets/js/factions/malandro.js"></script>
+  <script src="./assets/js/factions/ribeirinhos.js"></script>
+  <script src="./assets/js/factions/lagartos.js"></script>
+  <script src="./assets/js/factions/toupeiras.js"></script>
+  <script src="./assets/js/ui.js"></script>
+  <script src="./assets/js/views-home.js"></script>
+  <script src="./assets/js/views-faction.js"></script>
+  <script src="./assets/js/app.js"></script>
+</body>
+</html>
