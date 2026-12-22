@@ -38,13 +38,23 @@ window.ROOT_FACTIONS.push({
     { icon: 'users', title: 'Segundo recrutador cedo', text: 'Mire o segundo recrutador para comprar 2 cartas por turno. Duas compras são o motor de cartas da facção — só não pare de pontuar para chegar lá.' },
     { icon: 'castle', title: 'Onde se instalar', text: 'Escolha um canto ou hub defensável, com clareiras de 2–3 espaços por perto. Prefira construir onde a madeira viaja fácil e as construções se protegem entre si.' }
   ],
-  win: {
-    intro: 'Os Marqueses crescem em três tempos: fincar um hub defensável, transformar madeira em construções repetidas e fechar os 30 PV antes que a mesa reaja.',
-    phases: [
-      { icon: 'plant-seed', title: '1. Arranque (0–8 PV)', text: 'Instale-se num canto ou hub defensável, com serraria protegida e recrutador perto da pressão. O turno 1 é flexível: faça madeira ou recrute conforme a mão e o mapa.' },
-      { icon: 'castle', title: '2. Expanda (8–20 PV)', text: 'Mantenha um bloco contínuo de clareiras governadas, ponha serrarias onde a madeira viaje com segurança e gaste madeira todo turno. Oficinas só valem com cartas de impacto que você consegue criar.' },
-      { icon: 'crown', title: '3. Feche o jogo (20–30 PV)', text: 'Conte até 30: some os PVs das construções que consegue criar, a madeira e as ações necessárias. Planeje as duas últimas construções um turno antes e garanta um pássaro para o turno decisivo.' }
+  beginner: {
+    intro: 'Um plano simples que funciona na maioria das mesas: cresça num canto do mapa, gaste madeira construindo e não deixe a mesa te atrapalhar.',
+    goal: 'Você ganha PV erguendo construções — e cada construção do mesmo tipo vale mais que a anterior. Chegue aos 30 PV construindo mais rápido do que a mesa consegue te atrapalhar.',
+    steps: [
+      { icon: 'castle', title: 'Fique num canto', text: 'Escolha um canto ou um conjunto de 2–3 clareiras conectadas e tente mantê-las governadas. É dali que vão sair sua madeira, seus recrutas e suas construções.' },
+      { icon: 'wood-pile', title: 'Monte o motor', text: 'Coloque serrarias onde a madeira chegue fácil e recrutadores perto delas. No Amanhecer as serrarias dão madeira; no Dia, gaste essa madeira construindo e use Hora Extra quando sobrar carta.' },
+      { icon: 'trophy', title: 'Construa até o fim', text: 'Repita o mesmo tipo de construção para ganhar cada vez mais PV. Oficinas só valem se você tiver cartas boas para fabricar; no começo, foque em serrarias e recrutadores.' }
     ],
+    priority: [
+      'Proteja suas serrarias: sem madeira, você não constrói.',
+      'Gaste a madeira todo turno, começando pela que estiver mais exposta.',
+      'Use as ações para construir ou preparar a próxima construção; brigue só se isso abrir espaço para construir.',
+      'Deixe pelo menos 1 guerreiro em cada construção importante — ele obriga o atacante a gastar dano.',
+      'Guarde pássaros para um turno em que eles rendam uma construção extra.'
+    ]
+  },
+  win: {
     signals: [
       'Você tem 2 recrutadores e compra 2 cartas por turno.',
       'Sabe nomear a rota da madeira até a próxima construção — e um espaço alternativo.',

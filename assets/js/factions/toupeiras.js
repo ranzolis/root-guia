@@ -41,13 +41,22 @@ window.ROOT_FACTIONS.push({
     { icon: 'route', title: 'Escolha a abertura', text: 'Fortaleza Lenta (cidadelas + mercado), Sem Construir (recrute, mova e cave), Toupeira Mercantil (mercados para cartas) ou Exército Pesado (cidadelas e Brigadeiro para policiar).' },
     { icon: 'landmark', title: 'Comece pelos comuns', text: 'Compre até ficar com 5 cartas e influencie primeiro os ministros comuns, que custam 2 cartas. Reserve as cartas do próximo Influenciar antes de usar o Banqueiro.' }
   ],
-  win: {
-    intro: 'O Ducado cresce de baixo para cima: primeiro a Toca e os túneis, depois as construções e por fim um gabinete de ministros que multiplica ações e pontos.',
-    phases: [
-      { icon: 'route', title: '1. Cavar e construir (0–8 PV)', text: 'Foque em duas clareiras adjacentes e abra uma terceira para Influenciar quando for seguro. Uma toupeira ou túnel isolado cobre uma clareira de Influenciar sem parecer invasão.' },
-      { icon: 'landmark', title: '2. Montar o gabinete (8–20 PV)', text: 'Reavalie depois de cada Influenciar: os três primeiros ministros devem abrir caminho para ações, cartas, alcance militar ou um surto de lorde. Pare de construir se os rivais puderem bater no seu aglomerado.' },
-      { icon: 'crown', title: '3. Colher impostos (20–30 PV)', text: 'Escolha o lorde que o seu tabuleiro sustenta: Barão pontua por mercados, Conde por cidadelas, Duquesa precisa dos três túneis. Mantenha 4+ guerreiros de guarnição e conte 30 somando Parlamento, Influenciar, criações e peças inimigas.' }
+  beginner: {
+    intro: 'Um plano simples para as primeiras partidas: cave túneis, construa suas cidadelas e mercados e influencie ministros com cartas reveladas.',
+    goal: 'Você ganha PV ao Influenciar ministros (e com as ações deles no Parlamento) e ao remover peças inimigas. A Toca é seu quartel-general: de lá saem guerreiros e túneis.',
+    steps: [
+      { icon: 'route', title: 'Cave e construa', text: 'Posicione túneis em clareiras diferentes para alcançar o mapa e tente manter 2–3 clareiras seguras de construção. Cidadelas trazem guerreiros no Amanhecer e mercados aumentam suas compras; os dois criam itens no Anoitecer.' },
+      { icon: 'landmark', title: 'Monte o gabinete', text: 'Uma vez por turno, use Influenciar para pegar um ministro: revele 2 cartas (comum), 3 (nobre) ou 4 (lorde), uma por clareira do naipe com peça sua — o túnel conta. O ministro influenciado age de graça no Parlamento todo Dia.' },
+      { icon: 'crown', title: 'Pontue com o Parlamento e os lordes', text: 'Comece pelos ministros comuns, que custam menos cartas, e escolha os lordes que combinam com o seu tabuleiro: Barão pontua por mercados, Conde por cidadelas e Duquesa pelos três túneis. Construções sem guarda acionam o Preço da Derrota.' }
     ],
+    priority: [
+      'Mantenha 2–3 clareiras seguras de construção e não construa sem guarda.',
+      'Use Influenciar todo turno que conseguir: ministros rendem pontos e ações de graça.',
+      'Antes de construir, confira se a clareira está protegida e se você tem cartas para o próximo ministro.',
+      'No Anoitecer, fabrique cartas com cidadelas e mercados e compre para repor a mão.'
+    ]
+  },
+  win: {
     signals: [
       'Você tem 3+ ministros influenciados e o Parlamento rende pontos ou ações todo turno.',
       'Os 3 túneis estão no mapa e suas construções têm guarnição de 4+ guerreiros.',

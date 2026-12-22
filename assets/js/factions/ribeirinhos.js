@@ -39,13 +39,22 @@ window.ROOT_FACTIONS.push({
     { icon: 'scroll-text', title: 'Estoque a prateleira', text: 'Compre até 3 cartas cedo e mantenha cinco opções de naipes variados: sua mão é pública e funciona como vitrine. Atrase entrepostos expostos; um entreposto nu é isca de PV.' },
     { icon: 'handshake', title: 'Combine o primeiro entreposto com a mão', text: 'Coloque um entreposto cedo só se ele destravar uma criação ou vantagem imediata. Coelho e rato são padrões úteis; raposa para uma criação concreta.' }
   ],
-  win: {
-    intro: 'Os Ribeirinhos crescem como um negócio: primeiro clientes e caixa, depois entrepostos e clientes recorrentes, depois um surto de lucro.',
-    phases: [
-      { icon: 'coins', title: '1. Abrir o caixa (0–8 PV)', text: 'Comece centralizado no rio e mire clientes prováveis e rotas que você consiga usar. Defina preços de abertura pensando em quem pode comprar antes do seu primeiro turno.' },
-      { icon: 'handshake', title: '2. Expandir o negócio (8–20 PV)', text: 'Com 3–4 entrepostos, os Dividendos crescem e cada entreposto novo vale mais. Construa procura repetida: um entreposto onde um comprador recorrente tem peças dá a ele uma compra extra por turno.' },
-      { icon: 'crown', title: '3. Colher os lucros (20–30 PV)', text: 'Com muitos Fundos, os Dividendos passam a render 4–6 PV por turno. Conte até 30 somando entrepostos, criações e peças inimigas; os nove entrepostos valem no máximo 18 PV.' }
+  beginner: {
+    intro: 'Um plano simples para as primeiras partidas: venda serviços baratos para a mesa, junte Fundos e transforme o caixa em entrepostos.',
+    goal: 'Você ganha PV nos Dividendos (1 PV para cada 2 Fundos, se houver entreposto no mapa) e ao Estabelecer entrepostos (até 18 PV). Fundos são guerreiros na sua seção de Fundos — inclusive os que outros jogadores pagam a você.',
+    steps: [
+      { icon: 'coins', title: 'Abra o negócio com preço baixo', text: 'Comece com preços módicos na Carta da Mão, nos Botes e nos Mercenários. No início do Amanhecer dos outros jogadores, eles pagam com guerreiros do próprio suprimento, colocados na sua seção de Pagamentos.' },
+      { icon: 'handshake', title: 'Angarie e estabeleça entrepostos', text: 'No seu Amanhecer, Angarie os guerreiros de Pagamentos para os Fundos. Para Estabelecer um entreposto, gaste 2 Fundos do jogador que governa a clareira escolhida e pontue.' },
+      { icon: 'trophy', title: 'Faça o caixa render', text: 'Com entrepostos no mapa, cada par de Fundos vira PV nos Dividendos. Use os Fundos para agir no Dia (Mover, Batalhar, Comprar, Recrutar, Criar) e mantenha seus entrepostos guardados.' }
     ],
+    priority: [
+      'Cobre barato no começo para a mesa criar o hábito de comprar; depois suba os preços aos poucos.',
+      'Angarie sempre que puder: Fundos são suas ações e seus pontos.',
+      'Estabeleça entrepostos onde você consiga defendê-los e perto de quem compra seus serviços.',
+      'Guarde 2 Fundos do governante antes de tentar Estabelecer — e lembre que não é obrigado a gastar os guerreiros dos oponentes.'
+    ]
+  },
+  win: {
     signals: [
       'Você tem 3+ entrepostos no mapa e seus Dividendos passam de 2 PV por turno.',
       'A mesa está comprando seus serviços com frequência e a seção de Pagamentos enche.',

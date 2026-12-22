@@ -38,13 +38,22 @@ window.ROOT_FACTIONS.push({
     { icon: 'castle', title: 'Primeira base', text: 'Guarde 2 apoiadores do naipe para a Revolta e segure uma carta do mesmo naipe na mão para Treinar o segundo oficial naquele turno. Revolte onde a base consiga sobreviver.' },
     { icon: 'users', title: 'Dois oficiais, depois três', text: 'Dois oficiais fazem a facção funcionar; três é o ponto ideal do meio de jogo. Treine o quarto ou quinto só por uma ação que você consiga nomear.' }
   ],
-  win: {
-    intro: 'A Aliança cresce em ondas: primeiro simpatia que sobrevive, depois a primeira base, depois um exército de oficiais.',
-    phases: [
-      { icon: 'plant-seed', title: '1. Semear (0–8 PV)', text: 'Semeie simpatia onde ela sobreviva e taxe rotas movimentadas. Mobilize as cartas que sobram, exceto as de criação premium, e prepare a primeira Revolta com 2 apoiadores do naipe.' },
-      { icon: 'trees', title: '2. Enraizar (8–20 PV)', text: 'Revolte onde a base aguenta e os guerreiros podem agir na hora, com plano B se a clareira for limpa. Recrute para repor, Organize para pontuar e Batalhe só contra alvos de alto valor.' },
-      { icon: 'flag', title: '3. Rebelar (20–30 PV)', text: 'A terceira base costuma ser um lance para ganhar agora ou uma isca. Guarde criações para fechar e não persiga Domínio. Conte 30 somando Revolta, Simpatia, Criar e Organizar.' }
+  beginner: {
+    intro: 'Um plano simples para as primeiras partidas: espalhe simpatia pelas rotas movimentadas, faça sua primeira base e deixe a mesa pagar para passar.',
+    goal: 'Você ganha PV espalhando simpatia na trilha e fazendo Revoltas (1 PV por construção ou marcador inimigo removido). Para disputar o mapa de verdade, precisa colocar suas bases.',
+    steps: [
+      { icon: 'plant-seed', title: 'Semeie simpatia', text: 'No Amanhecer, gaste apoiadores para colocar simpatia em clareiras neutras adjacentes às suas — de preferência onde a mesa precise passar. Você pontua na hora e ainda cobra Ultraje de quem entrar.' },
+      { icon: 'castle', title: 'Faça a primeira base', text: 'Guarde 2 apoiadores do naipe de uma clareira simpática e faça uma Revolta no Amanhecer. Escolha um lugar que você consiga defender depois, porque é de lá que saem seus oficiais.' },
+      { icon: 'users', title: 'Cresça com os oficiais', text: 'No Dia, Mobilize cartas para o baralho de apoiadores e Treine oficiais com cartas do naipe de uma base sua. No Anoitecer, cada oficial faz uma operação: Recrute para repor ou Organize para pontuar e espalhar mais simpatia.' }
     ],
+    priority: [
+      'Só faça Revolta ou Distribua Simpatia quando tiver os apoiadores do naipe certo.',
+      'Prefira clareiras por onde a mesa precisa passar; simpatia em lugar esquecido não incomoda ninguém.',
+      'Treine 2 ou 3 oficiais e use o Anoitecer para Recrutar, Organizar e atacar só quando valer a pena.',
+      'Proteja suas bases com 2–3 guerreiros: se uma base cai, você perde oficiais e apoiadores.'
+    ]
+  },
+  win: {
     signals: [
       'Você tem 2+ bases no mapa e pelo menos 2 oficiais para o Anoitecer.',
       'Há 3+ simpatias no mapa, de preferência em naipes diferentes e em rotas movimentadas.',

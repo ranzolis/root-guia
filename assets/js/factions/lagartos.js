@@ -38,13 +38,22 @@ window.ROOT_FACTIONS.push({
     { icon: 'flame', title: 'Guarde acólitos para a hora certa', text: 'Procure uma Santificação com Pária Odiado cedo para destravar a compra. Se o novo jardim for cair antes do próximo turno, guarde os acólitos.' },
     { icon: 'eye', title: 'Conte as Almas Perdidas', text: 'Acompanhe os descartes ignorando pássaros: empate ou repetição deixa o naipe atual Odiado. Tenha presença nas clareiras que podem virar Pária.' }
   ],
-  win: {
-    intro: 'Os Lagartos crescem como raízes: primeiro um par de jardins que pontua e compra, depois Pária e conspirações a seu favor.',
-    phases: [
-      { icon: 'plant-seed', title: '1. Fincar os pés (0–8 PV)', text: 'Proteja o jardim inicial, recrute com rituais e mire o segundo jardim do mesmo naipe. Abra um segundo naipe só quando conseguir defendê-lo.' },
-      { icon: 'flame', title: '2. Rezar e pontuar (8–20 PV)', text: 'Conte as Almas Perdidas todo turno e negocie naipes abertamente. Guarde acólitos para uma clareira elegível que ofereça um alvo melhor; faça Santificação onde consiga segurar.' },
-      { icon: 'crown', title: '3. Colher almas (20–30 PV)', text: 'Com jardins em 2–3 naipes, cada turno rende 4+ PV. Isca batalhas para longe dos jardins-chave (a Vingança paga) e conte até 30 somando peças removidas, Pontuar por naipe e criações.' }
+  beginner: {
+    intro: 'Um plano simples para as primeiras partidas: construa jardins, faça rituais todos os turnos e use o Pária para pontuar mais.',
+    goal: 'Você ganha PV principalmente com rituais de Pontuar (gastando cartas nas Almas Perdidas) e com peças inimigas removidas. Os jardins governam clareiras e destravam pontos cada vez maiores na trilha de cada naipe.',
+    steps: [
+      { icon: 'plant-seed', title: 'Firme os jardins', text: 'Coloque o primeiro jardim numa clareira boa e tente construir um segundo jardim do mesmo naipe. Com dois jardins iguais você compra mais cartas e começa a pontuar melhor.' },
+      { icon: 'flame', title: 'Faça rituais todo turno', text: 'No Dia, revele cartas da mão para Construir, Recrutar ou Pontuar. Pontuar gasta a carta do naipe certo nas Almas Perdidas e rende PV; use pássaros para Sacrificar e conseguir acólitos.' },
+      { icon: 'eye', title: 'Acompanhe o Pária', text: 'No Amanhecer, o naipe mais comum nas Almas Perdidas vira o Pária. Jardins desse naipe fabricam itens no Anoitecer, e com Pária Odiado as conspirações (Cruzada, Conversão e Santificação) custam 1 acólito a menos.' }
     ],
+    priority: [
+      'Sempre que puder, faça pelo menos um ritual de Pontuar por turno.',
+      'Guarde cartas de um mesmo naipe para construir o segundo jardim e somar bônus de compra.',
+      'Use Recrutar para manter 2–3 guerreiros de guarda em cada jardim importante.',
+      'Junte acólitos com Sacrificar e gaste em conspirações só quando isso atrapalhar bastante um oponente.'
+    ]
+  },
+  win: {
     signals: [
       'Você tem 2+ jardins em naipes diferentes e pelo menos 2 acólitos.',
       'O Pária está Odiado num naipe em que você tem jardim — ou você já sabe qual será o próximo.',

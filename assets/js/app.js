@@ -9,6 +9,7 @@
   var state = {
     view: 'home',
     faction: null,
+    experience: null,
     score: 0,
     tips: [],
     deferredPrompt: null,
@@ -62,6 +63,7 @@
     cleanupPage();
     var route = parseHash();
     var wasSameView = state.view === route.view && state.faction === route.faction;
+    state.experience = read('experience', null);
 
     if (route.view === 'faction') {
       var f = route.faction;
@@ -70,7 +72,7 @@
       var savedTips = read('tips.' + f.id, []);
       state.tips = [];
       for (var i = 0; i < f.tips.length; i++) state.tips.push(!!(savedTips && savedTips[i]));
-      $main.innerHTML = window.ROOT_VIEWS.faction(f);
+      $main.innerHTML = window.ROOT_VIEWS.faction(f, { experience: state.experience });
       document.title = f.name + ' (' + f.alias + ') · Guia de bolso de Root';
       document.body.dataset.view = 'faction';
       setupReveal();
@@ -170,6 +172,25 @@
     catch (e) { window.scrollTo(0, top); }
     if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
     try { el.focus({ preventScroll: true }); } catch (e2) { /* ignora */ }
+  }
+
+  // ---------- modo do guia (primeira partida x já joguei Root) ----------
+  function setExperience(mode, targetId) {
+    if (mode !== 'novato' && mode !== 'veterano') return;
+    if (state.experience === mode) return;
+    state.experience = mode;
+    write('experience', mode);
+    if (state.view === 'faction' && state.faction) {
+      cleanupPage();
+      $main.innerHTML = window.ROOT_VIEWS.faction(state.faction, { experience: mode });
+      setupReveal();
+      updateScoreUI();
+      updateTipsUI();
+      setupSpy();
+      if (targetId && document.getElementById(targetId)) scrollToSection(targetId);
+      else window.scrollTo(0, 0);
+    }
+    showToast(mode === 'novato' ? 'Modo primeira partida ativado.' : 'Modo completo ativado.');
   }
 
   // ---------- placar de PV ----------
@@ -293,7 +314,8 @@
       '<h3>O que tem aqui</h3>' +
       '<ul class="modal-list">' +
         '<li><strong>Sete facções:</strong> caixa base (Marqueses, Dinastia das Rapinas, Aliança da Floresta e Malandro), Expansão Ribeirinha (Companhia Ribeirinha e Lagartos Cultistas) e Submundo (Ducado Subterrâneo). A Conspiração Corvídea está marcada como “em breve”.</li>' +
-        '<li><strong>Para cada uma:</strong> resumo com mantra, o essencial e perfil tático; preparação (setup); seu turno, fase por fase; aberturas e como progredir; conselhos em checklist; erros comuns; e o que fazer contra cada oponente.</li>' +
+        '<li><strong>Para cada uma:</strong> resumo com mantra, o essencial e perfil tático; preparação (setup); seu turno, fase por fase; conselhos em checklist; e erros comuns.</li>' +
+        '<li><strong>Dois modos:</strong> no começo do guia você diz se é uma das suas primeiras partidas de Root. Se sim, vê um plano simples que funciona na maioria das mesas, focado em como pontuar e vencer. Se já joga, vê aberturas diferentes e como enfrentar cada facção.</li>' +
         '<li><strong>Ferramentas:</strong> placar de PV (0–30) e checklist de lembretes, salvos apenas neste aparelho.</li>' +
       '</ul>' +
       '<h3>Fontes</h3>' +
@@ -394,6 +416,8 @@
     if (action === 'scroll') {
       e.preventDefault();
       scrollToSection(el.getAttribute('data-target'));
+    } else if (action === 'set-experience') {
+      setExperience(el.getAttribute('data-mode'), el.getAttribute('data-scroll'));
     } else if (action === 'open-about') {
       openModal('about');
     } else if (action === 'open-install') {

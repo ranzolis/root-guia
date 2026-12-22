@@ -40,13 +40,22 @@ window.ROOT_FACTIONS.push({
     { icon: 'heart-handshake', title: 'Faça a primeira Ajuda barata', text: 'A primeira melhora de relação costuma custar só 1 Ajuda e é o ponto mais barato do jogo. Comece a Ajudar quem desacelera o jogo e quiser comprar seus itens artesanais.' },
     { icon: 'compass', title: 'Escolha parceiros e inimigos', text: 'Defina 1–2 parceiros e 1–2 inimigos e planeje cada passo de relação em um turno (1, 2 ou 3 Ajudas). Depois de Aliado, cada Ajuda rende 2 PV.' }
   ],
-  win: {
-    intro: 'O Malandro não cresce no mapa: cresce na mochila e na mesa. Cada item, relação e tarefa é um degrau.',
-    phases: [
-      { icon: 'compass', title: '1. Fazer fama (0–8 PV)', text: 'Explore as ruínas com eficiência, garanta um Martelo para destravar a criação e comece a Ajudar quem desacelera o jogo. Chá, Moeda e Bolsa aumentam a economia; Botas mantêm o ritmo.' },
-      { icon: 'heart-handshake', title: '2. Escolher lados (8–20 PV)', text: 'Escolha 1–2 parceiros e 1–2 inimigos e construa correntes de PV com Ajudas aliadas (2 PV cada). Fique Hostil só quando os golpes puderem pontuar: a Infâmia rende +1 PV por peça Hostil removida em batalha no seu turno.' },
-      { icon: 'crown', title: '3. Lenda ou coalizão (20–30 PV)', text: 'Conte até 30 somando Ajuda, criação e Tarefas, e confira suas Botas e o dano mínimo de batalha. Em 4+ jogadores, a partir de 10+ PV, considere uma coalizão com um rival em último lugar.' }
+  beginner: {
+    intro: 'Um plano simples para as primeiras partidas: ande pelo mapa, junte itens, explore ruínas e faça boas ações — sem se preocupar em brigar cedo.',
+    goal: 'Você ganha PV explorando ruínas (1 PV por item), completando Tarefas, subindo relações com Ajuda e criando itens. Chegue aos 30 PV — Hostilidade seletiva rende pontos extras, mas não é obrigatória.',
+    steps: [
+      { icon: 'compass', title: 'Escolha onde começar', text: 'Comece numa floresta perto de uma ruína e de clareiras com facções. Seu primeiro objetivo é explorar ruínas com a Tocha e conseguir um Martelo para criar itens.' },
+      { icon: 'heart-handshake', title: 'Faça fama com Ajuda', text: 'Use Ajuda para entregar cartas do naipe da clareira e subir sua relação com as facções. A primeira melhora costuma ser barata e, quando a relação chega a Aliado, cada Ajuda vale 2 PV.' },
+      { icon: 'package', title: 'Complete Tarefas e cuide dos itens', text: 'Exaura os itens pedidos pelas Tarefas para pontuar e compre Tarefas novas. Mantenha sempre Botas para andar, Tocha para explorar e pelo menos uma Espada para não ficar indefeso.' }
     ],
+    priority: [
+      'No começo de cada turno, pergunte qual item você precisa para pontuar e vá atrás dele.',
+      'Explore ruínas sempre que puder: é o jeito mais garantido de ganhar PV e itens.',
+      'Ajudar quase sempre rende algo — relação, item artesanal ou carta; escolha as facções que estão por perto.',
+      'Não gaste sua última Espada e não encerre o turno numa clareira onde atacar seja barato.'
+    ]
+  },
+  win: {
     signals: [
       'Você tem 2+ relações em Aliado ou perto disso.',
       'Sua mochila tem espadas para atacar e itens de sobra para reanimar todo turno.',

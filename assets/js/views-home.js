@@ -176,7 +176,7 @@
           '<article class="intro-card reveal" style="--delay:80ms">' +
             '<span class="intro-icon">' + icon('target') + '</span>' +
             '<h2>Entenda o plano</h2>' +
-            '<p>Resumo (o plano em poucas palavras), preparação, seu turno, aberturas, conselhos, erros comuns e o que costuma dar certo contra cada oponente. Sem precisar reler o manual inteiro.</p>' +
+            '<p>Resumo (o plano em poucas palavras), preparação, seu turno, conselhos e erros comuns. No começo você escolhe: um plano simples para as primeiras partidas ou aberturas e estratégias contra cada oponente.</p>' +
           '</article>' +
           '<article class="intro-card reveal" style="--delay:160ms">' +
             '<span class="intro-icon">' + icon('list-checks') + '</span>' +

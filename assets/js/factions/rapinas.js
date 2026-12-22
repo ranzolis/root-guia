@@ -39,13 +39,22 @@ window.ROOT_FACTIONS.push({
     { icon: 'scroll-text', title: 'Comece por Mover e Batalhar', text: 'No início, evite empilhar Recrutar ou Construir: Mover e Batalhar são as colunas mais fáceis. Use os vizires para ações garantidas e foque em erguer o 2º e o 3º ninho.' },
     { icon: 'castle', title: 'Três ninhos, três naipes', text: 'Mire 3 ninhos em naipes diferentes: diversidade de naipes evita Tumulto em cascata. Proteja o ninho que mantém uma coluna do Decreto legal, não só o que tem mais guerreiros.' }
   ],
-  win: {
-    intro: 'As Rapinas crescem em degraus: cada ninho aumenta a renda do Anoitecer, mas também o tamanho e a exposição do Decreto.',
-    phases: [
-      { icon: 'plant-seed', title: '1. Estabelecer (0–8 PV)', text: 'Escolha um líder que combine com a mão, use os vizires para ações garantidas e erga o 2º e o 3º ninho em naipes diferentes. Evite empilhar Recrutar ou Construir cedo.' },
-      { icon: 'castle', title: '2. Consolidar (8–20 PV)', text: 'Com 3–4 ninhos, a renda cresce rápido. Três ninhos em três naipes são mais seguros que uma frente gigante. Dê saída aos recrutas: com o Carismático, conte 2 guerreiros no suprimento por Recrutar.' },
-      { icon: 'crown', title: '3. Decolar (20–30 PV)', text: 'Conte até 30 antes de montar o Decreto: some criação, batalha provável e Anoitecer. Mire 0–1 Tumulto; se for inevitável, que venha depois de Recrutar/Mover/Batalhar.' }
+  beginner: {
+    intro: 'Um plano simples para as primeiras partidas: espalhe ninhos em naipes diferentes, cumpra o Decreto sem prometer demais e pontue todo Anoitecer.',
+    goal: 'Você ganha PV no Anoitecer pelo espaço mais à direita descoberto na trilha de ninhos. Cada ninho novo aumenta sua renda — e para colocá-los você precisa cumprir o Decreto todas as rodadas.',
+    steps: [
+      { icon: 'crown', title: 'Escolha o líder e abra ninhos', text: 'Pegue um líder que combine com a sua mão e use os vizires para garantir as primeiras ações. Seu foco inicial é erguer um segundo e um terceiro ninho, de preferência em naipes diferentes.' },
+      { icon: 'scroll-text', title: 'Prometa só o que dá para cumprir', text: 'A cada Amanhecer você adiciona cartas da mão ao Decreto. Coloque poucas cartas — Mover, Batalhar e Recrutar são as mais fáceis — e só avance quando tiver certeza de que consegue resolver todas.' },
+      { icon: 'trophy', title: 'Deixe o Decreto trabalhar por você', text: 'Cada ninho no mapa aumenta o que você recebe no Anoitecer. Se falhar em uma ação, você cai em Tumulto e perde PV; na dúvida, adicione só 1 carta.' }
     ],
+    priority: [
+      'Antes de adicionar uma carta ao Decreto, confira a clareira do naipe certo que vai cumpri-la.',
+      'Mantenha os ninhos guardados e espalhados por naipes diferentes.',
+      'Resolva o Decreto da esquerda para a direita e use os vizires nas ações mais difíceis.',
+      'Evite colocar pássaros no Decreto: cada um custa 1 PV se você cair em Tumulto.'
+    ]
+  },
+  win: {
     signals: [
       'Você resolve o Decreto inteiro com folga e ainda sobram cartas na mão.',
       'Tem 3+ ninhos no mapa, de preferência em naipes diferentes.',

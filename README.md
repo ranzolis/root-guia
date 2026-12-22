@@ -1,8 +1,9 @@
 # Guia de bolso de Root
 
 Aplicativo web estático (estilo PWA) em português brasileiro para ajudar a jogar **Root**.
-Você escolhe a sua facção e vê um resumo de apoio (o plano em poucas palavras), a preparação,
-o seu turno, aberturas e como progredir, conselhos, erros comuns e como jogar contra cada oponente.
+Você escolhe a sua facção, diz se é uma das suas primeiras partidas de Root (para ver um plano simples
+para iniciantes) ou se já joga (para ver aberturas e como enfrentar cada facção) e acompanha
+resumo, preparação, o seu turno, conselhos, erros comuns e o que fazer contra cada oponente.
 
 > **Aviso:** este é um resumo de apoio feito por fãs. Ele **não substitui o manual oficial** —
 > em caso de dúvida, vale sempre *As Leis de Root*.
@@ -52,19 +53,27 @@ caso contrário, abre instruções passo a passo para o seu aparelho.
 
 Depois de visitado uma vez em `localhost` ou HTTPS, o app funciona offline.
 
+No topo de cada guia, logo depois da facção, há a pergunta **“É uma das suas primeiras partidas de Root?”**:
+
+- **Sim, estou começando** — um **plano simples** que funciona na maioria das mesas, focado em como a facção pontua e vence, sem se preocupar com os oponentes.
+- **Não, já joguei Root** — **aberturas e estratégias** diferentes para testar e **contra o resto da mesa** (como reagir a cada facção).
+
+A escolha fica salva no aparelho e pode ser trocada a qualquer momento no próprio guia.
+
 ## O que tem em cada guia
 
 - **Resumo** (elevator pitch): como a facção joga e o que ela quer, com mantra, **o essencial** e **perfil tático** (complexidade das regras, agressividade, cartas na mão, criação de itens e curva de aprendizado, em escala de 1 a 5).
 - **Placar de PV** interativo (0–30, com +/− e zerar) — salvo no aparelho por facção.
 - **Preparação (setup)** passo a passo, com nota sobre a Preparação Avançada e o baralho Exilados e Partisans.
 - **Seu turno, fase por fase**: as ações diárias na ordem em que acontecem (com regras extras quando a facção precisa, como os serviços dos Ribeirinhos).
-- **Aberturas e como progredir**: primeiros turnos, as 3 fases da partida (0–8, 8–20, 20–30 PV) e sinais de que o plano está andando.
+- **Plano para as primeiras partidas** (modo iniciante): como pontuar e ganhar, o plano passo a passo, prioridades na dúvida e sinais de que você está no caminho.
+- **Aberturas e estratégias** (modo completo): três aberturas diferentes para testar e sinais de progresso.
+- **Contra o resto da mesa** (modo completo): os 6 oponentes com nível de risco e o que observar.
 - **Conselhos para a partida**: checklist com progresso e botão de reset — salvo no aparelho.
-- **Erros comuns** e **Contra o resto da mesa** (6 oponentes com nível de risco).
-- Extras opcionais e link para o próximo guia.
+- **Erros comuns**, extras opcionais e link para o próximo guia.
 
 Os dados ficam apenas no seu navegador (`localStorage`), nas chaves
-`rootguia.v1.score.<facção>` e `rootguia.v1.tips.<facção>`. Nada é enviado a servidor nenhum.
+`rootguia.v1.experience`, `rootguia.v1.score.<facção>` e `rootguia.v1.tips.<facção>`. Nada é enviado a servidor nenhum.
 
 ## Estrutura do projeto
 
