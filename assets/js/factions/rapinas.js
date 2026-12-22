@@ -52,7 +52,15 @@ window.ROOT_FACTIONS.push({
       'Mantenha os ninhos guardados e espalhados por naipes diferentes.',
       'Resolva o Decreto da esquerda para a direita e use os vizires nas ações mais difíceis.',
       'Evite colocar pássaros no Decreto: cada um custa 1 PV se você cair em Tumulto.'
-    ]
+    ],
+    vs: {
+      marqueses: 'Vença os empates nas clareiras por onde os gatos passam madeira para cortar a rota deles, e disputar o espaço de construção deles pode travar o plano.',
+      alianca: 'Com o líder Déspota, cada construção ou marcador que você remover em batalha vale 1 PV extra — inclusive simpatia. Só cuidado para não perder ninhos em revoltas.',
+      malandro: 'Bata no Malandro quando ele tiver poucas espadas intactas: cada item danificado é uma ação que ele perde para consertar.',
+      ribeirinhos: 'Bata em entrepostos expostos quando os Fundos deles estiverem altos — derrubar um entreposto custa metade dos Fundos a eles. Compre deles só se o serviço destravar o seu Decreto.',
+      lagartos: 'Evite batalhas que só dão acólitos a eles e derrube jardins quando isso travar a compra ou a pontuação deles.',
+      toupeiras: 'Bata em construções expostas do Ducado para acionar o Preço da Derrota: cada construção removida custa um ministro e uma coroa a eles.'
+    }
   },
   win: {
     signals: [

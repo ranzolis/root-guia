@@ -51,7 +51,15 @@ window.ROOT_FACTIONS.push({
       'Prefira clareiras por onde a mesa precisa passar; simpatia em lugar esquecido não incomoda ninguém.',
       'Treine 2 ou 3 oficiais e use o Anoitecer para Recrutar, Organizar e atacar só quando valer a pena.',
       'Proteja suas bases com 2–3 guerreiros: se uma base cai, você perde oficiais e apoiadores.'
-    ]
+    ],
+    vs: {
+      marqueses: 'Semeie simpatia nas clareiras por onde os gatos levam madeira e faça Revolta onde isso cortar a rota ou apagar uma serraria.',
+      rapinas: 'Coloque simpatia nas clareiras dos naipes que o Decreto delas precisa usar: se elas entrarem para limpar, pagam Ultraje; se desviarem, o Decreto trava.',
+      malandro: 'Se o peão dele atrapalhar, faça Revolta embaixo do peão para danificar até 3 itens do Malandro.',
+      ribeirinhos: 'Revolte entrepostos em clareiras simpáticas para tirá-los do mapa. Cuidado ao comprar Mercenários: eles contam como guerreiros do comprador e podem encarecer a sua simpatia (Lei Marcial).',
+      lagartos: 'Antes de escolher onde colocar uma base, veja o próximo Pária: com 3 acólitos (2 se o Pária estiver Odiado), os Lagartos podem Santificar até uma base sua.',
+      toupeiras: 'Tache de simpatia as saídas dos túneis e as clareiras de construção para cobrar pedágio; e faça Revolta numa construção exposta para acionar o Preço da Derrota deles.'
+    }
   },
   win: {
     signals: [

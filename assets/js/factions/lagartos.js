@@ -51,7 +51,15 @@ window.ROOT_FACTIONS.push({
       'Guarde cartas de um mesmo naipe para construir o segundo jardim e somar bônus de compra.',
       'Use Recrutar para manter 2–3 guerreiros de guarda em cada jardim importante.',
       'Junte acólitos com Sacrificar e gaste em conspirações só quando isso atrapalhar bastante um oponente.'
-    ]
+    ],
+    vs: {
+      marqueses: 'Santifique uma construção importante dos gatos — um recrutador ou uma peça na rota de madeira — e mantenha 3 guerreiros de guarda em cada jardim.',
+      rapinas: 'Santifique o único ninho delas num naipe que o Decreto exige para Recrutar: sem o ninho, o Decreto pode falhar. Lembre que o seu Peregrino governa a clareira do jardim mesmo contra os Lordes da Floresta.',
+      alianca: 'Santifique uma base da Aliança que você consiga segurar. E não deixe a Aliança juntar 2 apoiadores do naipe de um jardim seu: uma Revolta ali remove todas as suas peças, inclusive o jardim.',
+      malandro: 'Se o Malandro estiver numa clareira do Pária, use Cruzada para atacá-lo quando ele tiver poucos itens intactos; o peão dele não pode ser convertido nem removido.',
+      ribeirinhos: 'Compre só o naipe que você precisa para Pontuar e cuidado com o governo que os Mercenários dão a eles. Em troca, ataque entrepostos e guerreiros ribeirinhos mal guardados com Cruzada e Conversão.',
+      toupeiras: 'Santifique uma construção do Ducado para acionar o Preço da Derrota e Converta uma toupeira isolada quando isso tirar deles uma clareira de que precisam para Influenciar.'
+    }
   },
   win: {
     signals: [

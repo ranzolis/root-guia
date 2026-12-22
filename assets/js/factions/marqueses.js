@@ -52,7 +52,15 @@ window.ROOT_FACTIONS.push({
       'Use as ações para construir ou preparar a próxima construção; brigue só se isso abrir espaço para construir.',
       'Deixe pelo menos 1 guerreiro em cada construção importante — ele obriga o atacante a gastar dano.',
       'Guarde pássaros para um turno em que eles rendam uma construção extra.'
-    ]
+    ],
+    vs: {
+      rapinas: 'Se o Decreto delas exigir Construir num naipe, encha de construções as clareiras com ninho desse naipe: sem espaço livre, elas não cumprem a ação e caem em Tumulto e perdem PV. Bater em ninhos-chave também ajuda a forçar o Tumulto.',
+      alianca: 'Não deixe a simpatia aparecer perto das suas serrarias: bata nas clareiras simpáticas para limpá-la antes da Revolta e derrube bases mal guardadas (se uma base cai, a Aliança perde oficiais e apoiadores). Nas clareiras que precisa proteger, mantenha 3 ou mais gatos para encarecer a simpatia (Lei Marcial).',
+      malandro: 'Bata nele quando ele estiver sem espada intacta: sem espada o Malandro é indefeso e você consegue um golpe extra.',
+      ribeirinhos: 'Bata em entrepostos expostos quando eles estiverem com muitos Fundos: cada entreposto derrubado custa metade dos Fundos deles e sai do jogo para sempre.',
+      lagartos: 'Antes de bater num jardim, conte os acólitos que você vai alimentar: cada guerreiro Lagarto removido defendendo vira acólito, e com 3 deles (2 se o Pária estiver Odiado) eles podem Santificar uma construção sua.',
+      toupeiras: 'Derrube construções do Ducado sempre que puder: cada construção removida aciona o Preço da Derrota, que faz eles devolverem um ministro e perderem uma coroa.'
+    }
   },
   win: {
     signals: [

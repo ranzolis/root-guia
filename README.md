@@ -55,8 +55,8 @@ Depois de visitado uma vez em `localhost` ou HTTPS, o app funciona offline.
 
 No topo de cada guia, logo depois da facção, há a pergunta **“É uma das suas primeiras partidas de Root?”**:
 
-- **Sim, estou começando** — um **plano simples** que funciona na maioria das mesas, focado em como a facção pontua e vence, sem se preocupar com os oponentes.
-- **Não, já joguei Root** — **aberturas e estratégias** diferentes para testar e **contra o resto da mesa** (como reagir a cada facção).
+- **Sim, estou começando** — um **plano simples** que funciona na maioria das mesas, focado em como a facção pontua e vence, mais uma **dica objetiva contra cada facção** (como forçar um Tumulto, cortar a linha de madeira dos Marqueses ou atacar o Malandro sem espadas intactas).
+- **Não, já joguei Root** — **aberturas e estratégias** diferentes para testar e uma análise mais detalhada de **cada oponente**.
 
 A escolha fica salva no aparelho e pode ser trocada a qualquer momento no próprio guia.
 
@@ -68,7 +68,7 @@ A escolha fica salva no aparelho e pode ser trocada a qualquer momento no própr
 - **Seu turno, fase por fase**: as ações diárias na ordem em que acontecem (com regras extras quando a facção precisa, como os serviços dos Ribeirinhos).
 - **Plano para as primeiras partidas** (modo iniciante): como pontuar e ganhar, o plano passo a passo, prioridades na dúvida e sinais de que você está no caminho.
 - **Aberturas e estratégias** (modo completo): três aberturas diferentes para testar e sinais de progresso.
-- **Contra o resto da mesa** (modo completo): os 6 oponentes com nível de risco e o que observar.
+- **Contra o resto da mesa** (nos dois modos): os 6 oponentes com nível de risco. No modo iniciante, uma dica curta e prática contra cada um; no completo, o que observar e como reagir em detalhe.
 - **Conselhos para a partida**: checklist com progresso e botão de reset — salvo no aparelho.
 - **Erros comuns**, extras opcionais e link para o próximo guia.
 

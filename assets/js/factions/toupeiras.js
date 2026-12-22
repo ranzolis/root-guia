@@ -54,7 +54,15 @@ window.ROOT_FACTIONS.push({
       'Use Influenciar todo turno que conseguir: ministros rendem pontos e ações de graça.',
       'Antes de construir, confira se a clareira está protegida e se você tem cartas para o próximo ministro.',
       'No Anoitecer, fabrique cartas com cidadelas e mercados e compre para repor a mão.'
-    ]
+    ],
+    vs: {
+      marqueses: 'Se os gatos estiverem crescendo, ataque a serraria ou a madeira que alimenta a próxima construção deles. Mas não deixe construções suas sem guarda: cada uma derrubada aciona o Preço da Derrota.',
+      rapinas: 'Cave até o único ninho de um naipe que o Decreto delas exige para Recrutar e ataque ali; negar o último espaço legal de construção também força um Tumulto.',
+      alianca: 'Não cave em clareiras com simpatia sem contar o Ultraje, e evite construir onde a Aliança possa fazer Revolta: a Revolta remove construções e aciona o Preço da Derrota.',
+      malandro: 'Não monte um buffet de itens para o Malandro Ajudar. Se ele ameaçar seus mercados ou cidadelas com a Besta, guarde uma toupeira para uma batalha no lugar certo.',
+      lagartos: 'Construa fora do próximo Pária quando a Santificação estiver disponível (3 acólitos, ou 2 com Pária Odiado): ela troca uma construção sua por um jardim e aciona o Preço da Derrota.',
+      ribeirinhos: 'Compre cartas que completem o seu Influenciar e bata em entrepostos quando os Fundos deles estiverem altos. A Toca não aceita entreposto, e os Mercenários não são afetados por Influenciar.'
+    }
   },
   win: {
     signals: [

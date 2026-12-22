@@ -53,7 +53,15 @@ window.ROOT_FACTIONS.push({
       'Explore ruínas sempre que puder: é o jeito mais garantido de ganhar PV e itens.',
       'Ajudar quase sempre rende algo — relação, item artesanal ou carta; escolha as facções que estão por perto.',
       'Não gaste sua última Espada e não encerre o turno numa clareira onde atacar seja barato.'
-    ]
+    ],
+    vs: {
+      marqueses: 'Atrase o avanço dos gatos se for fácil, mas aproveite que eles estão em todo lugar: Ajudar os Marqueses é fácil e sobe a sua relação.',
+      rapinas: 'Se o Decreto delas exigir Recrutar num naipe, ataque o único ninho desse naipe: sem ele, o Decreto pode falhar e elas caem em Tumulto.',
+      alianca: 'Cuidado com Revoltas na clareira do seu peão — elas danificam até 3 itens seus. Se ficar Hostil com a Aliança, remover simpatia ou bases em batalha rende Infâmia.',
+      ribeirinhos: 'Você paga com itens exauridos e não pode comprar Mercenários. Compre só o serviço que resolve o seu turno agora — uma carta ou um Bote — para não gastar ações à toa.',
+      lagartos: 'Use a Besta para remover um guerreiro Lagarto sem batalha: assim ele não vira acólito. Eles não podem Converter o seu peão.',
+      toupeiras: 'Bata em construções expostas do Ducado com a Besta ou em batalha para acionar o Preço da Derrota — derrubar uma construção faz eles perderem um ministro e uma coroa.'
+    }
   },
   win: {
     signals: [

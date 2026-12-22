@@ -52,7 +52,15 @@ window.ROOT_FACTIONS.push({
       'Angarie sempre que puder: Fundos são suas ações e seus pontos.',
       'Estabeleça entrepostos onde você consiga defendê-los e perto de quem compra seus serviços.',
       'Guarde 2 Fundos do governante antes de tentar Estabelecer — e lembre que não é obrigado a gastar os guerreiros dos oponentes.'
-    ]
+    ],
+    vs: {
+      marqueses: 'Venda Botes e Mercenários aos gatos em clareiras de madeira, mas mantenha os entrepostos guardados: eles têm construções por todo lado e derrubam um entreposto seu com facilidade.',
+      rapinas: 'Cobre caro por uma carta que estabilize o Decreto delas e, se um ninho exposto estiver atrapalhando, tente derrubá-lo: sem o ninho do naipe, o Decreto pode falhar.',
+      alianca: 'Estacione Mercenários em clareiras com simpatia: se o comprador limpar a simpatia, ele paga Ultraje. Mas cuidado: uma Revolta num entreposto seu aciona a Perturbação do Comércio e você perde metade dos Fundos.',
+      malandro: 'Ele paga com itens exauridos e não pode comprar Mercenários: venda cartas ou Botes a ele só pelo preço que compensa.',
+      lagartos: 'Venda os naipes de que eles precisam para Pontuar; mas proteja os entrepostos, porque a Santificação pode trocar um entreposto seu por um jardim — e você perde metade dos Fundos.',
+      toupeiras: 'Venda Mercenários para quem estiver atrás do Ducado e cobre caro pelas cartas do naipe que completa o Influenciar delas. A Toca não aceita entreposto seu, e os Mercenários não são afetados por Influenciar.'
+    }
   },
   win: {
     signals: [

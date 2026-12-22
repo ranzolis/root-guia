@@ -117,7 +117,7 @@
               '<p>Escolha o tipo de guia para <strong>' + esc(f.name) + '</strong>. Dá para trocar quando quiser.</p>' +
             '</div>' +
             '<div class="mode-options" role="group" aria-label="Escolha o modo do guia">' +
-              opt('novato', 'sparkles', 'Primeira vez', 'Sim, estou começando', 'Um plano simples que funciona na maioria das mesas, focado em como pontuar e vencer — sem se preocupar com os oponentes.') +
+              opt('novato', 'sparkles', 'Primeira vez', 'Sim, estou começando', 'Um plano simples que funciona na maioria das mesas: como pontuar, como vencer e uma dica objetiva contra cada facção.') +
               opt('veterano', 'swords', 'Já conheço o jogo', 'Não, já joguei Root', 'Aberturas diferentes, sinais de progresso e como jogar contra cada facção.') +
             '</div>' +
           '</div>' +
@@ -184,9 +184,9 @@
       '<div class="panel mode-cta reveal">' +
         '<div class="mode-cta-copy">' +
           '<h3>' + icon('swords') + ' Quer ir além?</h3>' +
-          '<p>Quando quiser testar aberturas diferentes e ver como jogar contra cada facção, troque para o modo completo.</p>' +
+          '<p>No modo completo você vê aberturas diferentes e estratégias mais detalhadas contra cada facção.</p>' +
         '</div>' +
-        '<button class="btn btn-soft" type="button" data-action="set-experience" data-mode="veterano" data-scroll="aberturas">Ver aberturas e contra a mesa</button>' +
+        '<button class="btn btn-soft" type="button" data-action="set-experience" data-mode="veterano" data-scroll="aberturas">Ver aberturas e estratégias</button>' +
       '</div>';
   }
 
@@ -312,41 +312,41 @@
         '<div class="container">' +
           secHead('06', 'Erros comuns', 'As armadilhas em que quem joga de ' + esc(f.name) + ' mais costuma cair.', 'erros') +
           '<div class="mistake-grid">' + mistakes + '</div>' +
+        '</div>' +
+      '</section>');
+
+    // 07 — Contra o resto da mesa (simples no modo iniciante, detalhado no completo)
+    var mus = '';
+    for (var k = 0; k < f.matchups.length; k++) {
+      var mu = f.matchups[k];
+      var opp = byId(mu.vs);
+      if (!opp) continue;
+      var muText = novice ? (f.beginner.vs && f.beginner.vs[mu.vs]) : mu.text;
+      if (!muText) continue;
+      mus += '' +
+        '<article class="mu-card reveal" style="' + themeVars(opp.color) + '--delay:' + ((k % 3) * 70) + 'ms">' +
+          '<header class="mu-head">' +
+            '<span class="mu-emblem" aria-hidden="true">' + icon(opp.emblem) + '</span>' +
+            '<div class="mu-who">' +
+              '<span class="mu-vs">Contra</span>' +
+              '<h3><a href="#/f/' + opp.id + '" aria-label="Abrir o guia de ' + esc(opp.name) + '">' + esc(opp.name) + '</a></h3>' +
+              '<span class="mu-alias">' + esc(opp.alias) + '</span>' +
+            '</div>' +
+            '<span class="risk risk-' + mu.risk + '">' + (RISK[mu.risk] || 'Atenção') + '</span>' +
+          '</header>' +
+          '<p>' + esc(muText) + '</p>' +
+        '</article>';
+    }
+    out.push('' +
+      '<section class="sec" id="mesa" aria-labelledby="t-mesa">' +
+        '<div class="container">' +
+          secHead('07', 'Contra o resto da mesa', novice ? 'Uma dica simples para cada oponente — o que observar e atacar mesmo nas primeiras partidas.' : 'O que observar e como reagir diante de cada oponente.', 'mesa') +
+          '<div class="mu-grid">' + mus + '</div>' +
           (novice ? modeCtaHTML() : '') +
         '</div>' +
       '</section>');
 
-    // 07 — Contra o resto da mesa (só no modo completo)
-    if (!novice) {
-      var mus = '';
-      for (var k = 0; k < f.matchups.length; k++) {
-        var mu = f.matchups[k];
-        var opp = byId(mu.vs);
-        if (!opp) continue;
-        mus += '' +
-          '<article class="mu-card reveal" style="' + themeVars(opp.color) + '--delay:' + ((k % 3) * 70) + 'ms">' +
-            '<header class="mu-head">' +
-              '<span class="mu-emblem" aria-hidden="true">' + icon(opp.emblem) + '</span>' +
-              '<div class="mu-who">' +
-                '<span class="mu-vs">Contra</span>' +
-                '<h3><a href="#/f/' + opp.id + '" aria-label="Abrir o guia de ' + esc(opp.name) + '">' + esc(opp.name) + '</a></h3>' +
-                '<span class="mu-alias">' + esc(opp.alias) + '</span>' +
-              '</div>' +
-              '<span class="risk risk-' + mu.risk + '">' + (RISK[mu.risk] || 'Atenção') + '</span>' +
-            '</header>' +
-            '<p>' + esc(mu.text) + '</p>' +
-          '</article>';
-      }
-      out.push('' +
-        '<section class="sec" id="mesa" aria-labelledby="t-mesa">' +
-          '<div class="container">' +
-            secHead('07', 'Contra o resto da mesa', 'O que observar e como reagir diante de cada oponente.', 'mesa') +
-            '<div class="mu-grid">' + mus + '</div>' +
-          '</div>' +
-        '</section>');
-    }
-
-    // Extras opcionais (ministros / personagens)
+    // 08 — Extras opcionais (ministros / personagens)
     if (f.extras) {
       var exItems = '';
       for (var x = 0; x < f.extras.items.length; x++) {
@@ -358,9 +358,9 @@
           '</article>';
       }
       out.push('' +
-        '<section class="sec' + (novice ? '' : ' sec-alt') + '" id="extras" aria-labelledby="t-extras">' +
+        '<section class="sec sec-alt" id="extras" aria-labelledby="t-extras">' +
           '<div class="container">' +
-            secHead(novice ? '07' : '08', f.extras.title, f.extras.intro, 'extras') +
+            secHead('08', f.extras.title, f.extras.intro, 'extras') +
             '<div class="extra-grid">' + exItems + '</div>' +
             (f.extras.note ? '<p class="extra-note reveal">' + icon('info') + ' ' + esc(f.extras.note) + '</p>' : '') +
           '</div>' +
@@ -402,8 +402,7 @@
     ];
     if (novice) navItems.push(['plano', 'Plano', 'flag']);
     else navItems.push(['aberturas', 'Aberturas', 'flag']);
-    navItems.push(['lembretes', 'Conselhos', 'list-checks'], ['erros', 'Erros', 'triangle-alert']);
-    if (!novice) navItems.push(['mesa', 'Contra a mesa', 'swords']);
+    navItems.push(['lembretes', 'Conselhos', 'list-checks'], ['erros', 'Erros', 'triangle-alert'], ['mesa', 'Contra a mesa', 'swords']);
     if (f.extras) navItems.push(['extras', f.extras.title, f.extras.icon]);
     var nav = '';
     for (var n = 0; n < navItems.length; n++) {

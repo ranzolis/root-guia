@@ -315,7 +315,7 @@
       '<ul class="modal-list">' +
         '<li><strong>Sete facções:</strong> caixa base (Marqueses, Dinastia das Rapinas, Aliança da Floresta e Malandro), Expansão Ribeirinha (Companhia Ribeirinha e Lagartos Cultistas) e Submundo (Ducado Subterrâneo). A Conspiração Corvídea está marcada como “em breve”.</li>' +
         '<li><strong>Para cada uma:</strong> resumo com mantra, o essencial e perfil tático; preparação (setup); seu turno, fase por fase; conselhos em checklist; e erros comuns.</li>' +
-        '<li><strong>Dois modos:</strong> no começo do guia você diz se é uma das suas primeiras partidas de Root. Se sim, vê um plano simples que funciona na maioria das mesas, focado em como pontuar e vencer. Se já joga, vê aberturas diferentes e como enfrentar cada facção.</li>' +
+        '<li><strong>Dois modos:</strong> no começo do guia você diz se é uma das suas primeiras partidas de Root. Se sim, vê um plano simples que funciona na maioria das mesas, focado em como pontuar e vencer, com uma dica objetiva contra cada facção. Se já joga, vê aberturas diferentes e estratégias detalhadas contra cada oponente.</li>' +
         '<li><strong>Ferramentas:</strong> placar de PV (0–30) e checklist de lembretes, salvos apenas neste aparelho.</li>' +
       '</ul>' +
       '<h3>Fontes</h3>' +

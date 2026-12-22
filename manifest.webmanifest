@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Guia de bolso de Root",
   "short_name": "Guia de Root",
-  "description": "Guia de bolso em português para as facções de Root: resumo, preparação, seu turno, aberturas, conselhos, erros comuns e como jogar contra cada oponente. Tem um plano simples para as primeiras partidas e um modo completo para quem já joga. Funciona offline e pode ser instalado.",
+  "description": "Guia de bolso em português para as facções de Root: resumo, preparação, seu turno, aberturas, conselhos, erros comuns e como jogar contra cada oponente. Tem um plano simples para as primeiras partidas (com dicas contra cada oponente) e um modo completo para quem já joga. Funciona offline e pode ser instalado.",
   "lang": "pt-BR",
   "dir": "ltr",
   "start_url": "./",
