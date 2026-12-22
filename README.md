@@ -1,8 +1,8 @@
 # Guia de bolso de Root
 
 Aplicativo web estático (estilo PWA) em português brasileiro para ajudar a jogar **Root**.
-Você escolhe a sua facção e vê um resumo de apoio, como ela costuma ganhar, pontos-chave do mapa,
-lembretes de ouro, o seu turno, erros comuns e como jogar contra cada oponente.
+Você escolhe a sua facção e vê um resumo de apoio (o plano em poucas palavras), a preparação,
+o seu turno, aberturas e como progredir, conselhos, erros comuns e como jogar contra cada oponente.
 
 > **Aviso:** este é um resumo de apoio feito por fãs. Ele **não substitui o manual oficial** —
 > em caso de dúvida, vale sempre *As Leis de Root*.
@@ -54,13 +54,13 @@ Depois de visitado uma vez em `localhost` ou HTTPS, o app funciona offline.
 
 ## O que tem em cada guia
 
-- **Resumo** com mantra, ficha rápida e **perfil tático** (complexidade das regras, agressividade, cartas na mão, criação de itens e curva de aprendizado, em escala de 1 a 5).
-- **Preparação (setup)** passo a passo, com nota sobre a Preparação Avançada e o baralho Exilados e Partisans.
+- **Resumo** (elevator pitch): como a facção joga e o que ela quer, com mantra, **o essencial** e **perfil tático** (complexidade das regras, agressividade, cartas na mão, criação de itens e curva de aprendizado, em escala de 1 a 5).
 - **Placar de PV** interativo (0–30, com +/− e zerar) — salvo no aparelho por facção.
-- **Como costuma ganhar**: 3 fases e sinais de que o plano está andando.
-- **Mapa**: pontos-chave e leitura do tabuleiro.
-- **Lembretes de ouro**: checklist com progresso e botão de reset — salvo no aparelho.
-- **Seu turno**, **Erros comuns** e **Contra o resto da mesa** (6 oponentes com nível de risco).
+- **Preparação (setup)** passo a passo, com nota sobre a Preparação Avançada e o baralho Exilados e Partisans.
+- **Seu turno, fase por fase**: as ações diárias na ordem em que acontecem (com regras extras quando a facção precisa, como os serviços dos Ribeirinhos).
+- **Aberturas e como progredir**: primeiros turnos, as 3 fases da partida (0–8, 8–20, 20–30 PV) e sinais de que o plano está andando.
+- **Conselhos para a partida**: checklist com progresso e botão de reset — salvo no aparelho.
+- **Erros comuns** e **Contra o resto da mesa** (6 oponentes com nível de risco).
 - Extras opcionais e link para o próximo guia.
 
 Os dados ficam apenas no seu navegador (`localStorage`), nas chaves

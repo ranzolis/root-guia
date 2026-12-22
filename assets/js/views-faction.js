@@ -82,7 +82,7 @@
   function sections(f) {
     var out = [];
 
-    // 01 — Resumo + ficha rápida + perfil + placar
+    // 01 — Resumo (elevator pitch) + essencial + perfil + placar
     var paras = '', quick = '';
     for (var i = 0; i < f.summary.length; i++) paras += '<p>' + esc(f.summary[i]) + '</p>';
     for (var q = 0; q < f.quick.length; q++) {
@@ -96,12 +96,12 @@
     out.push('' +
       '<section class="sec" id="resumo" aria-labelledby="t-resumo">' +
         '<div class="container">' +
-          secHead('01', 'Resumo', 'O plano da facção em poucas palavras — e a ficha para bater o olho.', 'resumo') +
+          secHead('01', 'Resumo', 'O plano da facção em poucas palavras — para decidir se é a sua e lembrar do que ela quer.', 'resumo') +
           '<div class="resumo-grid">' +
             '<div class="resumo-copy">' + mantra + '<div class="prose reveal">' + paras + '</div></div>' +
-            '<aside class="resumo-side" aria-label="Ficha rápida, perfil tático e placar">' +
+            '<aside class="resumo-side" aria-label="O essencial, perfil tático e placar">' +
               '<div class="panel quick-panel reveal">' +
-                '<h3>' + icon('layers') + ' Ficha rápida</h3>' +
+                '<h3>' + icon('layers') + ' O essencial</h3>' +
                 '<ul class="quick-list">' + quick + '</ul>' +
               '</div>' +
               profileHTML(f.profile) +
@@ -126,7 +126,46 @@
     // 02 — Preparação (setup)
     out.push(setupHTML(f.setup));
 
-    // 03 — Como costuma ganhar
+    // 03 — Seu turno (ações diárias)
+    var turns = '';
+    for (var tu = 0; tu < f.turn.length; tu++) {
+      var tn = f.turn[tu], items = '';
+      for (var it = 0; it < tn.items.length; it++) items += '<li>' + esc(tn.items[it]) + '</li>';
+      turns += '' +
+        '<article class="turn-card turn-' + tn.icon + ' reveal" style="--delay:' + (tu * 90) + 'ms">' +
+          '<header class="turn-head"><span class="turn-icon">' + icon(tn.icon) + '</span><h3>' + esc(tn.name) + '</h3></header>' +
+          '<ul class="turn-list">' + items + '</ul>' +
+        '</article>';
+    }
+    var turnExtra = '';
+    if (f.turnExtra) {
+      var extraItems = '';
+      for (var te = 0; te < f.turnExtra.items.length; te++) extraItems += '<li>' + esc(f.turnExtra.items[te]) + '</li>';
+      turnExtra = '' +
+        '<div class="panel rules-panel reveal">' +
+          '<h3>' + icon(f.turnExtra.icon || 'scroll-text') + ' ' + esc(f.turnExtra.title) + '</h3>' +
+          '<ul class="rules-list">' + extraItems + '</ul>' +
+        '</div>';
+    }
+    out.push('' +
+      '<section class="sec" id="turno" aria-labelledby="t-turno">' +
+        '<div class="container">' +
+          secHead('03', 'Seu turno, fase por fase', 'As ações do dia a dia, na ordem em que acontecem.', 'turno') +
+          '<div class="turn-grid">' + turns + '</div>' +
+          turnExtra +
+        '</div>' +
+      '</section>');
+
+    // 04 — Aberturas e progressão
+    var openings = '';
+    for (var op = 0; op < f.openings.length; op++) {
+      var o = f.openings[op];
+      openings += '' +
+        '<article class="opening-card reveal" style="--delay:' + ((op % 2) * 70) + 'ms">' +
+          '<span class="opening-icon">' + icon(o.icon) + '</span>' +
+          '<div><h4>' + esc(o.title) + '</h4><p>' + esc(o.text) + '</p></div>' +
+        '</article>';
+    }
     var phases = '', signals = '';
     for (var p = 0; p < f.win.phases.length; p++) {
       var ph = f.win.phases[p];
@@ -141,9 +180,12 @@
       signals += '<li>' + icon('circle-check') + '<span>' + esc(f.win.signals[s]) + '</span></li>';
     }
     out.push('' +
-      '<section class="sec" id="vencer" aria-labelledby="t-vencer">' +
+      '<section class="sec sec-alt" id="aberturas" aria-labelledby="t-aberturas">' +
         '<div class="container">' +
-          secHead('03', 'Como costuma ganhar', f.win.intro, 'vencer') +
+          secHead('04', 'Aberturas e como progredir', f.win.intro || 'Os primeiros turnos e o caminho até os 30 PV.', 'aberturas') +
+          '<h3 class="subhead reveal">' + icon('flag') + ' Primeiros turnos</h3>' +
+          '<div class="opening-grid">' + openings + '</div>' +
+          '<h3 class="subhead reveal">' + icon('target') + ' Como a partida evolui</h3>' +
           '<div class="phase-grid">' + phases + '</div>' +
           '<div class="panel signals-panel reveal">' +
             '<h3>' + icon('sparkles') + ' Sinais de que você está no caminho</h3>' +
@@ -152,25 +194,7 @@
         '</div>' +
       '</section>');
 
-    // 04 — Mapa
-    var points = '';
-    for (var m = 0; m < f.map.points.length; m++) {
-      var pt = f.map.points[m];
-      points += '' +
-        '<article class="map-point reveal" style="--delay:' + ((m % 2) * 70) + 'ms">' +
-          '<span class="map-icon">' + icon(pt.icon) + '</span>' +
-          '<div><h3>' + esc(pt.title) + '</h3><p>' + esc(pt.text) + '</p></div>' +
-        '</article>';
-    }
-    out.push('' +
-      '<section class="sec sec-alt" id="mapa" aria-labelledby="t-mapa">' +
-        '<div class="container">' +
-          secHead('04', 'Mapa: onde brigar', f.map.intro, 'mapa') +
-          '<div class="map-grid">' + points + '</div>' +
-        '</div>' +
-      '</section>');
-
-    // 05 — Lembretes de ouro
+    // 05 — Conselhos (checklist)
     var tips = '';
     for (var t = 0; t < f.tips.length; t++) {
       tips += '<li><button class="tip-item" type="button" role="checkbox" aria-checked="false" data-action="tip-toggle" data-tip="' + t + '">' +
@@ -181,40 +205,21 @@
     out.push('' +
       '<section class="sec" id="lembretes" aria-labelledby="t-lembretes">' +
         '<div class="container">' +
-          secHead('05', 'Lembretes de ouro', 'Marque o que você já internalizou. O progresso fica salvo neste aparelho.', 'lembretes') +
+          secHead('05', 'Conselhos para a partida', 'Marque conforme internalizar. O progresso fica salvo neste aparelho.', 'lembretes') +
           '<div class="panel tips-panel reveal">' +
             '<div class="tips-top">' +
-              '<div><h3>' + icon('list-checks') + ' Checklist da partida</h3>' +
+              '<div><h3>' + icon('list-checks') + ' Checklist de conselhos</h3>' +
               '<p class="tips-count"><strong data-tips-count>0</strong> de ' + f.tips.length + ' marcados</p></div>' +
               '<button class="btn btn-soft btn-sm" type="button" data-action="tips-reset">' + icon('rotate-ccw') + ' Limpar</button>' +
             '</div>' +
-            '<div class="tips-bar" role="progressbar" aria-label="Progresso dos lembretes" aria-valuemin="0" aria-valuemax="' + f.tips.length + '" aria-valuenow="0" data-tips-progress><i data-tips-bar></i></div>' +
+            '<div class="tips-bar" role="progressbar" aria-label="Progresso dos conselhos" aria-valuemin="0" aria-valuemax="' + f.tips.length + '" aria-valuenow="0" data-tips-progress><i data-tips-bar></i></div>' +
             '<ul class="tips-list">' + tips + '</ul>' +
             '<p class="tips-done" data-tips-done hidden>' + icon('trophy') + ' Tudo marcado! Agora é só levar o plano para a mesa.</p>' +
           '</div>' +
         '</div>' +
       '</section>');
 
-    // 06 — Seu turno
-    var turns = '';
-    for (var tu = 0; tu < f.turn.length; tu++) {
-      var tn = f.turn[tu], items = '';
-      for (var it = 0; it < tn.items.length; it++) items += '<li>' + esc(tn.items[it]) + '</li>';
-      turns += '' +
-        '<article class="turn-card turn-' + tn.icon + ' reveal" style="--delay:' + (tu * 90) + 'ms">' +
-          '<header class="turn-head"><span class="turn-icon">' + icon(tn.icon) + '</span><h3>' + esc(tn.name) + '</h3></header>' +
-          '<ul class="turn-list">' + items + '</ul>' +
-        '</article>';
-    }
-    out.push('' +
-      '<section class="sec sec-alt" id="turno" aria-labelledby="t-turno">' +
-        '<div class="container">' +
-          secHead('06', 'Seu turno, fase por fase', 'O que acontece em cada momento do seu turno, na ordem em que acontece.', 'turno') +
-          '<div class="turn-grid">' + turns + '</div>' +
-        '</div>' +
-      '</section>');
-
-    // 07 — Erros comuns
+    // 06 — Erros comuns
     var mistakes = '';
     for (var e = 0; e < f.mistakes.length; e++) {
       mistakes += '' +
@@ -224,14 +229,14 @@
         '</article>';
     }
     out.push('' +
-      '<section class="sec" id="erros" aria-labelledby="t-erros">' +
+      '<section class="sec sec-alt" id="erros" aria-labelledby="t-erros">' +
         '<div class="container">' +
-          secHead('07', 'Erros comuns', 'As armadilhas em que quem joga de ' + esc(f.name) + ' mais costuma cair.', 'erros') +
+          secHead('06', 'Erros comuns', 'As armadilhas em que quem joga de ' + esc(f.name) + ' mais costuma cair.', 'erros') +
           '<div class="mistake-grid">' + mistakes + '</div>' +
         '</div>' +
       '</section>');
 
-    // 08 — Contra o resto da mesa
+    // 07 — Contra o resto da mesa
     var mus = '';
     for (var k = 0; k < f.matchups.length; k++) {
       var mu = f.matchups[k];
@@ -252,14 +257,14 @@
         '</article>';
     }
     out.push('' +
-      '<section class="sec sec-alt" id="mesa" aria-labelledby="t-mesa">' +
+      '<section class="sec" id="mesa" aria-labelledby="t-mesa">' +
         '<div class="container">' +
-          secHead('08', 'Contra o resto da mesa', 'O que observar e como reagir diante de cada oponente.', 'mesa') +
+          secHead('07', 'Contra o resto da mesa', 'O que observar e como reagir diante de cada oponente.', 'mesa') +
           '<div class="mu-grid">' + mus + '</div>' +
         '</div>' +
       '</section>');
 
-    // 09 — Extra opcional (ministros / personagens)
+    // 08 — Extra opcional (ministros / personagens)
     if (f.extras) {
       var exItems = '';
       for (var x = 0; x < f.extras.items.length; x++) {
@@ -271,9 +276,9 @@
           '</article>';
       }
       out.push('' +
-        '<section class="sec" id="extras" aria-labelledby="t-extras">' +
+        '<section class="sec sec-alt" id="extras" aria-labelledby="t-extras">' +
           '<div class="container">' +
-            secHead('09', f.extras.title, f.extras.intro, 'extras') +
+            secHead('08', f.extras.title, f.extras.intro, 'extras') +
             '<div class="extra-grid">' + exItems + '</div>' +
             (f.extras.note ? '<p class="extra-note reveal">' + icon('info') + ' ' + esc(f.extras.note) + '</p>' : '') +
           '</div>' +
@@ -291,7 +296,7 @@
               '<div class="next-copy">' +
                 '<p class="kicker">Próximo guia</p>' +
                 '<h2>Que tal ver a floresta pelos olhos de <em>' + esc(next.alias) + '</em>?</h2>' +
-                '<p>Continue explorando: cada facção tem um plano, um mapa e armadilhas diferentes.</p>' +
+                '<p>Continue explorando: cada facção tem um plano, um ritmo e armadilhas diferentes.</p>' +
               '</div>' +
               '<div class="next-actions">' +
                 '<a class="btn btn-gold btn-lg" href="#/f/' + next.id + '">' + icon(next.emblem) + ' Guia de ' + esc(next.name) + '</a>' +
@@ -309,11 +314,10 @@
     var navItems = [
       ['resumo', 'Resumo', 'book-open'],
       ['setup', 'Setup', 'package'],
-      ['vencer', 'Como vencer', 'target'],
-      ['mapa', 'Mapa', 'map'],
-      ['lembretes', 'Lembretes', 'list-checks'],
       ['turno', 'Seu turno', 'sun'],
-      ['erros', 'Erros comuns', 'triangle-alert'],
+      ['aberturas', 'Aberturas', 'flag'],
+      ['lembretes', 'Conselhos', 'list-checks'],
+      ['erros', 'Erros', 'triangle-alert'],
       ['mesa', 'Contra a mesa', 'swords']
     ];
     if (f.extras) navItems.push(['extras', f.extras.title, f.extras.icon]);

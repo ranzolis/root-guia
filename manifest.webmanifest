@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Guia de bolso de Root",
   "short_name": "Guia de Root",
-  "description": "Guia de bolso em português para as facções de Root: resumo, como costuma ganhar, mapa, lembretes de ouro, seu turno e erros comuns. Funciona offline e pode ser instalado.",
+  "description": "Guia de bolso em português para as facções de Root: resumo, preparação, seu turno, aberturas, conselhos, erros comuns e como jogar contra cada oponente. Funciona offline e pode ser instalado.",
   "lang": "pt-BR",
   "dir": "ltr",
   "start_url": "./",

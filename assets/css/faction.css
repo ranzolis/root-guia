@@ -463,7 +463,7 @@
 }
 .setup-advanced .icon { margin-top: 2px; flex: none; color: var(--fc-ink); }
 
-/* ---------- 03 como costuma ganhar ---------- */
+/* ---------- 04 aberturas e progressão ---------- */
 .phase-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .phase-card {
   position: relative;
@@ -494,9 +494,20 @@
 .signals-list li { display: flex; gap: 9px; align-items: flex-start; font-size: .93rem; line-height: 1.5; color: var(--ink-soft); font-weight: 600; }
 .signals-list .icon { width: 1.2em; height: 1.2em; margin-top: 2px; color: var(--fc-ink); }
 
-/* ---------- 03 mapa ---------- */
-.map-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-.map-point {
+/* ---------- subtítulos internos, aberturas e regras extras ---------- */
+.subhead {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 16px;
+  font-size: 1.22rem;
+  line-height: 1.2;
+  color: var(--ink);
+}
+.subhead .icon { width: 1.15em; height: 1.15em; color: var(--fc-ink); }
+.opening-grid + .subhead { margin-top: clamp(28px, 3.6vw, 44px); }
+.opening-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.opening-card {
   display: flex;
   gap: 14px;
   align-items: flex-start;
@@ -506,7 +517,7 @@
   padding: 18px 20px;
   box-shadow: var(--shadow);
 }
-.map-icon {
+.opening-icon {
   display: grid;
   place-items: center;
   width: 44px;
@@ -516,11 +527,25 @@
   background: color-mix(in srgb, var(--fc-base) 26%, var(--paper-2));
   color: var(--fc-ink);
 }
-.map-icon .icon { width: 1.3em; height: 1.3em; }
-.map-point h3 { font-size: 1.1rem; margin: 2px 0 6px; }
-.map-point p { margin: 0; color: var(--ink-soft); font-size: .93rem; line-height: 1.58; }
+.opening-icon .icon { width: 1.3em; height: 1.3em; }
+.opening-card h4 { font-size: 1.08rem; margin: 2px 0 6px; line-height: 1.2; }
+.opening-card p { margin: 0; color: var(--ink-soft); font-size: .93rem; line-height: 1.58; }
+.rules-panel { margin-top: 16px; }
+.rules-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 11px; }
+.rules-list li { position: relative; padding-left: 18px; font-size: .93rem; line-height: 1.58; color: var(--ink-soft); }
+.rules-list li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: .64em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--fc-ink);
+  opacity: .7;
+}
 
-/* ---------- 04 lembretes de ouro ---------- */
+/* ---------- 05 conselhos (checklist) ---------- */
 .tips-panel { padding: clamp(20px, 3vw, 32px); transition: box-shadow .3s ease; }
 .tips-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
 .tips-top h3 { margin: 0 0 2px; font-size: 1.24rem; }
@@ -802,9 +827,9 @@
 /* ---------- responsivo ---------- */
 @media (max-width: 980px) {
   .resumo-grid { grid-template-columns: 1fr; }
-  .setup-grid, .phase-grid, .turn-grid { grid-template-columns: 1fr; }
+  .setup-grid, .phase-grid, .turn-grid, .opening-grid { grid-template-columns: 1fr; }
   .signals-list { grid-template-columns: 1fr; }
-  .mu-grid, .mistake-grid, .map-grid { grid-template-columns: 1fr; }
+  .mu-grid, .mistake-grid { grid-template-columns: 1fr; }
   .extra-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .fh-bottom { grid-template-columns: 1fr; }
   .phase-card, .turn-card { padding: 20px; }
@@ -827,7 +852,7 @@
   .prose p:first-child { font-size: 1.03rem; }
   .prose p:first-child::first-letter { font-size: 2.9em; padding-right: 8px; }
   .panel { border-radius: 18px; }
-  .phase-card, .turn-card, .mu-card, .mistake-card, .map-point, .extra-card, .setup-step { border-radius: 18px; }
+  .phase-card, .turn-card, .mu-card, .mistake-card, .opening-card, .extra-card, .setup-step { border-radius: 18px; }
   .mantra { padding: 14px 16px; border-radius: 16px; gap: 11px; }
   .mantra-icon { width: 34px; height: 34px; border-radius: 10px; }
   .setup-step { padding: 16px; gap: 12px; }

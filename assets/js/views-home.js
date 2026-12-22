@@ -176,12 +176,12 @@
           '<article class="intro-card reveal" style="--delay:80ms">' +
             '<span class="intro-icon">' + icon('target') + '</span>' +
             '<h2>Entenda o plano</h2>' +
-            '<p>Resumo, fases de pontuação, mapa e o que costuma dar certo contra cada oponente. Sem precisar reler o manual inteiro.</p>' +
+            '<p>Resumo (o plano em poucas palavras), preparação, seu turno, aberturas, conselhos, erros comuns e o que costuma dar certo contra cada oponente. Sem precisar reler o manual inteiro.</p>' +
           '</article>' +
           '<article class="intro-card reveal" style="--delay:160ms">' +
             '<span class="intro-icon">' + icon('list-checks') + '</span>' +
             '<h2>Não esqueça o essencial</h2>' +
-            '<p>Checklist de lembretes de ouro e placar de PV que ficam salvos no aparelho — e funcionam até sem internet.</p>' +
+            '<p>Checklist de conselhos e placar de PV que ficam salvos no aparelho — e funcionam até sem internet.</p>' +
           '</article>' +
         '</div>' +
       '</section>' +

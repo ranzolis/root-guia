@@ -293,7 +293,7 @@
       '<h3>O que tem aqui</h3>' +
       '<ul class="modal-list">' +
         '<li><strong>Sete facções:</strong> caixa base (Marqueses, Dinastia das Rapinas, Aliança da Floresta e Malandro), Expansão Ribeirinha (Companhia Ribeirinha e Lagartos Cultistas) e Submundo (Ducado Subterrâneo). A Conspiração Corvídea está marcada como “em breve”.</li>' +
-        '<li><strong>Para cada uma:</strong> resumo com mantra, ficha rápida e perfil tático, preparação (setup), como costuma ganhar, mapa, lembretes de ouro, seu turno, erros comuns e o que fazer contra cada oponente.</li>' +
+        '<li><strong>Para cada uma:</strong> resumo com mantra, o essencial e perfil tático; preparação (setup); seu turno, fase por fase; aberturas e como progredir; conselhos em checklist; erros comuns; e o que fazer contra cada oponente.</li>' +
         '<li><strong>Ferramentas:</strong> placar de PV (0–30) e checklist de lembretes, salvos apenas neste aparelho.</li>' +
       '</ul>' +
       '<h3>Fontes</h3>' +
